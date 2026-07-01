@@ -22,6 +22,9 @@
 #define new DEBUG_NEW
 #endif
 
+#define ID_SAVE_HISTORY_LOAD            110
+#define ID_SAVE_HISTORY_RESTORE         111
+
 
 // CDiabloEdit2View
 
@@ -42,6 +45,9 @@ BEGIN_MESSAGE_MAP(CDiabloEdit2View, CFormView)
 	ON_COMMAND(ID_FILE_SAVE_AS, &CDiabloEdit2View::OnFileSaveAs)
 	ON_COMMAND(ID_FILE_NEW, &CDiabloEdit2View::OnFileNew)
 	ON_LBN_DBLCLK(IDC_LIST_SAVE_HISTORY, &CDiabloEdit2View::OnDblclkSaveHistory)
+	ON_WM_CONTEXTMENU()
+	ON_COMMAND(ID_SAVE_HISTORY_LOAD, &CDiabloEdit2View::OnSaveHistoryLoad)
+	ON_COMMAND(ID_SAVE_HISTORY_RESTORE, &CDiabloEdit2View::OnSaveHistoryRestore)
 END_MESSAGE_MAP()
 
 // CDiabloEdit2View 构造/析构
@@ -136,7 +142,7 @@ void CDiabloEdit2View::InitUI(void)
 		m_dlgTabPage[m_nTabCurSel]->ShowWindow(SW_SHOW);
 
 		if (!m_stHistoryLabel.GetSafeHwnd()) {
-			m_stHistoryLabel.Create(::theApp.OtherUI(UI_SAVE_HISTORY), WS_CHILD | SS_LEFT,
+			m_stHistoryLabel.Create(_T(""), WS_CHILD | SS_LEFT,
 				CRect(0, 0, 0, 0), this, IDC_STATIC_SAVE_HISTORY);
 			m_lstHistory.Create(WS_CHILD | WS_BORDER | WS_VSCROLL | LBS_NOTIFY | LBS_NOINTEGRALHEIGHT,
 				CRect(0, 0, 0, 0), this, IDC_LIST_SAVE_HISTORY);
@@ -315,8 +321,12 @@ void CDiabloEdit2View::LoadText()
 	//子窗口
 	for (int i = 0; i < m_nTabPageCount; ++i)
 		m_dlgTabPage[i]->LoadText();
-	if (m_stHistoryLabel.GetSafeHwnd())
-		m_stHistoryLabel.SetWindowText(::theApp.OtherUI(UI_SAVE_HISTORY));
+	if (m_stHistoryLabel.GetSafeHwnd()) {
+		CString label = ::theApp.OtherUI(UI_SAVE_HISTORY);
+		label += _T("  ");
+		label += ::theApp.OtherUI(UI_HISTORY_HINT);
+		m_stHistoryLabel.SetWindowText(label);
+	}
 	Invalidate();
 }
 
@@ -394,28 +404,110 @@ void CDiabloEdit2View::OnFileSaveAs()
 
 void CDiabloEdit2View::OnDblclkSaveHistory()
 {
+	CSaveHistoryEntry entry;
+	if (!GetSelectedHistoryEntry(entry))
+		return;
+	LoadHistoryEntry(entry);
+}
+
+BOOL CDiabloEdit2View::GetSelectedHistoryEntry(CSaveHistoryEntry& out) const
+{
 	const int sel = m_lstHistory.GetCurSel();
 	if (sel < 0 || sel >= (int)m_historyEntries.size())
-		return;
-	const CSaveHistoryEntry& entry = m_historyEntries[sel];
+		return FALSE;
+	out = m_historyEntries[sel];
+	return TRUE;
+}
+
+BOOL CDiabloEdit2View::LoadHistoryEntry(const CSaveHistoryEntry& entry)
+{
 	CString msg;
 	if (entry.isCurrent)
 		msg = ::theApp.MsgBoxInfo(MSG_RELOAD_CURRENT);
 	else
 		msg = CSFormat(::theApp.MsgBoxInfo(MSG_LOAD_BACKUP), (LPCTSTR)entry.label);
 	if (MessageBox(msg, ::theApp.MsgWarning(), MB_YESNO | MB_ICONQUESTION) != IDYES)
-		return;
-	if (ReadD2sFile(entry.path)) {
-		try {
-			for (int i = 0; i < m_nTabPageCount; ++i)
-				m_dlgTabPage[i]->UpdateUI(m_Character);
-		} catch (const CString& err) {
-			MessageBox(err, ::theApp.MsgError(), MB_ICONERROR);
-			return;
-		}
-		m_sTitle = m_Character.name();
-		GetDocument()->SetTitle(m_sTitle);
+		return FALSE;
+	if (!ReadD2sFile(entry.path))
+		return FALSE;
+	try {
+		for (int i = 0; i < m_nTabPageCount; ++i)
+			m_dlgTabPage[i]->UpdateUI(m_Character);
+	} catch (const CString& err) {
+		MessageBox(err, ::theApp.MsgError(), MB_ICONERROR);
+		return FALSE;
 	}
+	m_sTitle = m_Character.name();
+	GetDocument()->SetTitle(m_sTitle);
+	return TRUE;
+}
+
+BOOL CDiabloEdit2View::RestoreHistoryEntry(const CSaveHistoryEntry& entry)
+{
+	if (entry.isCurrent || m_sPathName.IsEmpty())
+		return FALSE;
+	const CString msg = CSFormat(::theApp.MsgBoxInfo(MSG_RESTORE_BACKUP), (LPCTSTR)entry.label);
+	if (MessageBox(msg, ::theApp.MsgWarning(), MB_YESNO | MB_ICONWARNING) != IDYES)
+		return FALSE;
+	if (!CopyFile(entry.path, m_sPathName, FALSE)) {
+		CString err;
+		err.Format(_T("CopyFile failed (%lu)"), GetLastError());
+		MessageBox(err, ::theApp.MsgError(), MB_ICONERROR);
+		return FALSE;
+	}
+	if (!ReadD2sFile(m_sPathName))
+		return FALSE;
+	try {
+		for (int i = 0; i < m_nTabPageCount; ++i)
+			m_dlgTabPage[i]->UpdateUI(m_Character);
+	} catch (const CString& err) {
+		MessageBox(err, ::theApp.MsgError(), MB_ICONERROR);
+		return FALSE;
+	}
+	m_sTitle = m_Character.name();
+	GetDocument()->SetTitle(m_sTitle);
+	RefreshHistoryList();
+	return TRUE;
+}
+
+void CDiabloEdit2View::OnContextMenu(CWnd* /*pWnd*/, CPoint point)
+{
+	if (!m_lstHistory.GetSafeHwnd() || m_sPathName.IsEmpty())
+		return;
+	CRect rect;
+	m_lstHistory.GetWindowRect(&rect);
+	if (!rect.PtInRect(point))
+		return;
+
+	CPoint pt = point;
+	m_lstHistory.ScreenToClient(&pt);
+	BOOL outside = FALSE;
+	const int sel = m_lstHistory.ItemFromPoint(pt, outside);
+	if (outside || sel < 0 || sel >= (int)m_historyEntries.size())
+		return;
+	m_lstHistory.SetCurSel(sel);
+
+	CMenu menu;
+	menu.CreatePopupMenu();
+	menu.AppendMenu(MF_STRING, ID_SAVE_HISTORY_LOAD, ::theApp.SaveHistoryPopupMenu(SAVE_HISTORY_MENU_LOAD));
+	menu.AppendMenu(MF_STRING, ID_SAVE_HISTORY_RESTORE, ::theApp.SaveHistoryPopupMenu(SAVE_HISTORY_MENU_RESTORE));
+	if (m_historyEntries[sel].isCurrent)
+		menu.EnableMenuItem(ID_SAVE_HISTORY_RESTORE, MF_GRAYED);
+	menu.TrackPopupMenu(TPM_LEFTALIGN | TPM_RIGHTBUTTON, point.x, point.y, this);
+}
+
+void CDiabloEdit2View::OnSaveHistoryLoad()
+{
+	CSaveHistoryEntry entry;
+	if (GetSelectedHistoryEntry(entry))
+		LoadHistoryEntry(entry);
+}
+
+void CDiabloEdit2View::OnSaveHistoryRestore()
+{
+	CSaveHistoryEntry entry;
+	if (GetSelectedHistoryEntry(entry))
+		RestoreHistoryEntry(entry);
 }
 
 void CDiabloEdit2View::OnCloseFile()

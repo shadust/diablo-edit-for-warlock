@@ -345,6 +345,7 @@
 #define IDB_BITMAP321                   476
 #define IDB_BITMAP322                   477
 #define IDC_TAB1                        995
+#define IDC_STATIC_SAVE_HISTORY_HINT    994
 #define IDC_LIST_SAVE_HISTORY           996
 #define IDC_STATIC_SAVE_HISTORY         997
 #define IDC_DATETIMEPICKER1             996

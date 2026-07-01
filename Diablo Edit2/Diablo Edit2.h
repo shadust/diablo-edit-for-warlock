@@ -63,6 +63,7 @@ public:
 
 	const CString & MenuPrompt(UINT index) const { return String(SectionToIndex(MENU_PROMPT, index)); }
 	const CString & CharItemPopupMenu(UINT index) const { return String(SectionToIndex(CHAR_ITEM_POPUP_MENU, index)); }
+	const CString & SaveHistoryPopupMenu(UINT index) const { return String(SectionToIndex(SAVE_HISTORY_POPUP_MENU, index)); }
 	const CString & SystemMenu(UINT index) const { return String(SectionToIndex(SYSTEM_MENU, index)); }
 	const CString & OtherUI(UINT index) const { return String(SectionToIndex(OTHER_UI, index)); }
 	const CString & NewItemUI(UINT index) const { return String(SectionToIndex(NEW_ITEM_UI, index)); }
@@ -179,6 +180,7 @@ private:
 		NEW_ITEM_UI,			//创建物品窗口UI
 		OTHER_UI,				//其他窗口UI
 		SYSTEM_MENU,			//系统菜单
+		SAVE_HISTORY_POPUP_MENU,//存档历史弹出菜单
 		CHAR_ITEM_POPUP_MENU,	//角色装备UI弹出菜单
 		MENU_PROMPT,			//菜单项的提示信息
 		OTHER_MSG,				//其他

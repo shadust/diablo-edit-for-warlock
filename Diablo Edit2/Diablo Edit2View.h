@@ -61,13 +61,20 @@ private:
 	static const int HISTORY_PANEL_GAP = 4;
 	static const UINT UI_SAVE_HISTORY = 13;
 	static const UINT UI_CURRENT_SAVE = 14;
+	static const UINT UI_HISTORY_HINT = 15;
 	static const UINT MSG_BACKUP_FAILED = 48;
 	static const UINT MSG_RELOAD_CURRENT = 49;
 	static const UINT MSG_LOAD_BACKUP = 50;
+	static const UINT MSG_RESTORE_BACKUP = 51;
+	static const UINT SAVE_HISTORY_MENU_LOAD = 0;
+	static const UINT SAVE_HISTORY_MENU_RESTORE = 1;
 // 自定义函数
 	void InitUI(void);
 	void RefreshUI(void);
 	void RefreshHistoryList(void);
+	BOOL GetSelectedHistoryEntry(CSaveHistoryEntry& out) const;
+	BOOL LoadHistoryEntry(const CSaveHistoryEntry& entry);
+	BOOL RestoreHistoryEntry(const CSaveHistoryEntry& entry);
 	BOOL GatherAllData(void);
     void LoadText();
 	BOOL ReadD2sFile(const CString & path);
@@ -87,6 +94,9 @@ public:
 	afx_msg void OnLanguage2();
 	afx_msg void OnLanguage3();
 	afx_msg void OnDblclkSaveHistory();
+	afx_msg void OnContextMenu(CWnd* pWnd, CPoint point);
+	afx_msg void OnSaveHistoryLoad();
+	afx_msg void OnSaveHistoryRestore();
 };
 
 #ifndef _DEBUG  // Diablo Edit2View.cpp 中的调试版本

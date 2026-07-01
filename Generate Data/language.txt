@@ -55,6 +55,9 @@
 	&New	新建(&N)	新建(&N)
 	&New from	从当前新建(&N)	從當前新建(&N)
 	&Remove	删除(&R)	刪除(&R)
+*=======================存档历史弹出菜单			
+	&Load	加载(&L)	載入(&L)
+	&Restore	恢复(&R)	恢復(&R)
 *=======================系统菜单			
 	&File	文件(&F)	文件(&F)
 	&View	视图(&V)	視圖(&V)
@@ -85,6 +88,7 @@
 	Cancel	取消	取消
 	Save History	存档历史	存檔歷史
 	Current save	当前存档	當前存檔
+	Double-click to load	双击加载	雙擊加載
 *=======================新建物品窗口UI			
 	New Item	创建物品	創建物品
 	Create	创建	創建
@@ -235,6 +239,7 @@
 	Cannot create save backup, save cancelled.	无法创建存档备份，保存已取消。	無法創建存檔備份，保存已取消。
 	Reload current save file?	是否重新加载当前存档？	是否重新加載當前存檔？
 	Load backup %s?	是否加载备份 %s ？	是否加載備份 %s ？
+	Restore backup %s to current save file?\nThe file on disk will be overwritten with the backup content.	是否用备份 %s 覆盖当前存档？\n磁盘上的存档将被备份文件直接覆盖。	是否用備份 %s 覆蓋當前存檔？\n磁碟上的存檔將被備份檔案直接覆蓋。
 *=======================Barbarian类型雇佣兵名字			
 	Varaya		
 	Khan	可汗	
