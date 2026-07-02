@@ -145,9 +145,11 @@ void CCorpseData::WriteData(COutBitsStream& bs, DWORD version) const {
 //struct CCorpse
 
 void CCorpse::ReadData(CInBitsStream& bs, DWORD version) {
+	const DWORD off = bs.BytePos();
 	bs >> wMagic >> wCount;
 	if (wMagic != 0x4D4A || wCount > 1)
-		ThrowSaveError(::theApp.MsgBoxInfo(19));
+		ThrowSaveError(CSFormat(_T("%s (offset %u, magic 0x%04X, count %u)"),
+			::theApp.MsgBoxInfo(19), off, wMagic, wCount));
 	if (wCount)
 		pCorpseData.ensure().ReadData(bs, version);
 }

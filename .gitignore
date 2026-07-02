@@ -263,9 +263,21 @@ __pycache__/
 /Language Data/language.dat
 /Property Data/property.dat
 /Generate Data/itemdata.dat
+/Generate Data/*.i
 /Diablo Edit2/DlgPropertyList.h.bak
 /Diablo Edit2/DlgPropertyList.cpp.bak
 /Diablo Edit2/DlgPrefixSuffix.h.bak
 /Diablo Edit2/DlgPrefixSuffix.cpp.bak
 /history
 /参考资料
+
+# Local diagnostic tools (Generate Data / editor debug helpers)
+Generate Data/dump_dat.cpp
+Generate Data/dump_dat.exe
+Generate Data/_decomp_helper.cpp
+Generate Data/decomp_helper.exe
+Generate Data/check_exe_resource.cpp
+Generate Data/check_exe_resource.exe
+parse_result.txt
+
+/scripts/

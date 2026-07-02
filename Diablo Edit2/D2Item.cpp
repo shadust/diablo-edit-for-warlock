@@ -241,6 +241,7 @@ void CPropertyList::ReadData(CInBitsStream& bs, DWORD version) {
 		if (!::theApp.HasPropertyMetaData(iEndFlag)) {
 			DWORD dummy = 0;
 			bs >> bits(dummy, 8);
+			mProperty.emplace_back(iEndFlag, dummy | 0x80000000);
 			continue;
 		}
 		const int b = ::theApp.PropertyMetaData(version, iEndFlag).Bits();
@@ -251,6 +252,10 @@ void CPropertyList::ReadData(CInBitsStream& bs, DWORD version) {
 
 void CPropertyList::WriteData(COutBitsStream& bs, DWORD version) const {
 	for (auto& p : mProperty) {
+		if (p.second & 0x80000000) {
+			bs << bits(p.first, 9) << bits(p.second & 0xFF, 8);
+			continue;
+		}
 		const auto item = ::theApp.PropertyMetaData(version, p.first);
 		const int b = item.Bits();
 		if (b > 0) {
@@ -539,8 +544,11 @@ const CItemMetaData* CItemInfo::ReadData(CInBitsStream& bs, DWORD version, BOOL 
 		else
 			bs >> bits(b, 8);
 	auto pItemData = ::theApp.ItemMetaData(dwTypeID);
-	if (!pItemData) {	// unknown code: keep sTypeName, use simple fallback meta to finish reading
-		pItemData = ::theApp.ItemMetaData(0x20786C65);	// "elx "
+	if (!pItemData) {	// unknown code: keep sTypeName, use fallback meta to finish reading
+		if (!bSimple)	// extended items need shield-like layout, not simple "elx"
+			pItemData = ::theApp.ItemMetaData(0x2038656E);	// "ne8 "
+		if (!pItemData)
+			pItemData = ::theApp.ItemMetaData(0x20786C65);	// "elx "
 		if (!pItemData)
 			pItemData = ::theApp.ItemMetaData(0x20646C67);	// "gld "
 		if (!pItemData)
@@ -586,6 +594,7 @@ const CItemMetaData* CItemInfo::ReadData(CInBitsStream& bs, DWORD version, BOOL 
 		// Other simple bases use an 8-bit trailer; its LSB is 1 (remaining 7 bits are zero).
 		BOOL first = FALSE;
 		bs >> first;
+		bSimpleTailFirst.ensure(first);
 		if (first) {
 			if (pItemData->IsStacked)
 				bs >> bits(iSimpleQty.ensure(), 9);
@@ -623,7 +632,7 @@ void CItemInfo::WriteData(COutBitsStream& bs, const CItemMetaData& itemData, DWO
 	if (IsGold())	//gld 的数量域
 		pGold->WriteData(bs);
 	bs << bHasRand;
-	if (bHasRand)
+	if (!bSimple && bHasRand)
 		for (auto i : pTimeStampFlag)
 			if (bs.Good())
 				bs << bits(i, 32);
@@ -638,7 +647,12 @@ void CItemInfo::WriteData(COutBitsStream& bs, const CItemMetaData& itemData, DWO
 			bRuneWord);
 	}
 	else if (IsVersion105AndAbove(version)) {
-		if (!itemData.IsStacked && itemData.iPadBits > 0 && !iSimpleQty.exist()) {
+		if (iSimpleQty.exist()) {
+			bs << TRUE;
+			bs << bits(iSimpleQty, 9);
+		} else if (bSimpleTailFirst.exist() && !*bSimpleTailFirst) {
+			bs << FALSE;
+		} else if (!itemData.IsStacked && itemData.iPadBits > 0) {
 			BYTE trailer = iPad ? iPad : 1;
 			bs << bits(trailer, 8);
 		} else {
@@ -759,8 +773,31 @@ int CD2Item::GemIndexMax() const {
 	return r;
 }
 
+void CD2Item::InvalidateRawSnapshot() {
+	bUseRawSnapshot = FALSE;
+	vRawSnapshot.clear();
+}
+
+BOOL CD2Item::LayoutChangedFromSnapshot() const {
+	return !bUseRawSnapshot
+		|| iLocation != snap_iLocation
+		|| iPosition != snap_iPosition
+		|| iColumn != snap_iColumn
+		|| iRow != snap_iRow
+		|| iStoredIn != snap_iStoredIn;
+}
+
+void CD2Item::InvalidateRawSnapshotIfMoved(BYTE loc, BYTE pos, BYTE col, BYTE row, BYTE storedIn) {
+	if (bUseRawSnapshot
+		&& (loc != snap_iLocation || pos != snap_iPosition || col != snap_iColumn || row != snap_iRow || storedIn != snap_iStoredIn))
+		InvalidateRawSnapshot();
+}
+
 void CD2Item::ReadData(CInBitsStream& bs, DWORD version) {
 	const BOOL embeddedInD2RSave = version != 0 && IsD2R(version);
+	bUseRawSnapshot = FALSE;
+	vRawSnapshot.clear();
+	const DWORD rawStart = bs.BytePos();
 	if (embeddedInD2RSave) {
 		wMajic = 0x4D4A;
 		dwVersion = version;
@@ -821,8 +858,10 @@ void CD2Item::ReadData(CInBitsStream& bs, DWORD version) {
 	if (IsVersion105AndAbove(dwVersion) && !bEar && vUnknownItem.empty() && pItemInfo.exist()) {
 		BYTE pad = 0;
 		if (bs.PeekByte(pad) && pad == 0) {
+			pItemInfo->bTrailQtySection.ensure();
 			BOOL hasTrailQuantity = FALSE;
 			bs >> hasTrailQuantity;
+			pItemInfo->bTrailQtyFlag.ensure(hasTrailQuantity);
 			if (hasTrailQuantity)
 				bs >> bits(pItemInfo->iTrailQty.ensure(), 9);
 		}
@@ -831,6 +870,16 @@ void CD2Item::ReadData(CInBitsStream& bs, DWORD version) {
 	aGemItems.resize(Gems());
 	for (auto& item : aGemItems)
 		item.ReadData(bs, dwVersion);
+	if (pItemData && vUnknownItem.empty()) {
+		const DWORD rawEnd = bs.BytePos();
+		bs.Restore(vRawSnapshot, rawStart, rawEnd);
+		bUseRawSnapshot = !vRawSnapshot.empty();
+		snap_iLocation = iLocation;
+		snap_iPosition = iPosition;
+		snap_iColumn = iColumn;
+		snap_iRow = iRow;
+		snap_iStoredIn = iStoredIn;
+	}
 }
 
 void CD2Item::WriteData(COutBitsStream& bs, DWORD version) const {
@@ -839,6 +888,9 @@ void CD2Item::WriteData(COutBitsStream& bs, DWORD version) const {
 		version = dwVersion;
 	if (!vUnknownItem.empty()) {	//未识别物品数据
 		bs << vUnknownItem;
+	}
+	else if (bUseRawSnapshot && !vRawSnapshot.empty()) {
+		bs << vRawSnapshot;
 	}
 	else {
 		const BOOL isD2R = IsD2R(version);
@@ -879,17 +931,19 @@ void CD2Item::WriteData(COutBitsStream& bs, DWORD version) const {
 			pEar->WriteData(bs, version);
 		else 		//这是一个物品
 			pItemInfo->WriteData(bs, *pItemData, version, bSimple, bRuneWord, bPersonalized, bSocketed);
-		if (IsVersion105AndAbove(version) && vUnknownItem.empty() && !bEar && pItemInfo.exist() && pItemInfo->iTrailQty.exist()) {
+		if (IsVersion105AndAbove(version) && vUnknownItem.empty() && !bEar && pItemInfo.exist() && pItemInfo->bTrailQtySection.exist()) {
 			if (bs.IsByteAligned()) {
-				bs << TRUE;
-				bs << bits(pItemInfo->iTrailQty, 9);
+				bs << (BOOL)*pItemInfo->bTrailQtyFlag;
+				if (*pItemInfo->bTrailQtyFlag)
+					bs << bits(pItemInfo->iTrailQty, 9);
 			}
 		}
 	}
 	bs.AlignByte();
-	for (auto item : aGemItems)
-		if (bs.Good())
-			item.WriteData(bs, version);
+	if (!bUseRawSnapshot || vRawSnapshot.empty() || LayoutChangedFromSnapshot())
+		for (auto item : aGemItems)
+			if (bs.Good())
+				item.WriteData(bs, version);
 }
 
 BOOL CD2Item::ReadFile(CFile& file) {

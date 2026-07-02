@@ -1,4 +1,4 @@
-﻿#include "stdafx.h"
+#include "stdafx.h"
 #include "MetaData.h"
 #include <numeric>
 #include <cstdarg>
@@ -79,6 +79,7 @@ void CPropertyMetaData::addData(const CPropertyMetaDataItem& item) {
 }
 
 const CPropertyMetaDataItem& CPropertyMetaData::findData(DWORD version) const {
+	// data_ is sorted by verMin descending; first match is the newest entry for this save version.
 	for (auto& item : data_)
 		if (item.matchVersion(version))
 			return item;

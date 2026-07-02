@@ -1,4 +1,4 @@
-﻿// CDlgFoundry.cpp: 实现文件
+// CDlgFoundry.cpp: 实现文件
 //
 
 #include "stdafx.h"
@@ -501,6 +501,7 @@ void CDlgFoundry::WriteItemInfo(CItemInfo & info, BOOL bSimple, BOOL & bPersonal
 }
 
 void CDlgFoundry::WriteItem(CD2Item & item) {
+	item.InvalidateRawSnapshot();
 	item.bIdentified = !m_bUnidentified;
 	item.bEthereal = m_bEthereal;
 	item.bRuneWord = m_chRuneWord.GetCheck();

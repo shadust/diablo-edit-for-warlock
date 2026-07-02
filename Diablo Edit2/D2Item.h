@@ -82,15 +82,7 @@ struct CExtItemInfo
 	BYTE					nGems = 0;		//bit 108-110, 如果有孔，镶嵌的宝石数
 	DWORD					dwGUID = 0;		//bit 111-142
 	BYTE					iDropLevel = 99;//bit 143-149,drop level
-	BYTE					iQuality = 2;	/*4 bits
-												1	low quality
-												2	normal
-												3	high quality(白色)
-												4	magically enhanced(魔法,蓝色)
-												5	part of a set(套装,绿色)
-												6	rare(黄金)
-												7	unique(暗金)
-												8	crafted(合成，橙色) */
+	BYTE					iQuality = 2;	// 4 bits: 1 low, 2 normal, 3 high, 4 magic, 5 set, 6 rare, 7 unique, 8 crafted
 	BOOL					bVarGfx = FALSE;//1 bit
 	MayExist<BYTE>			iVarGfx;		//3 bits,如果bVarGfx == TRUE,此结构存在,似乎表示物品的图片索引
 	BOOL					bClass = FALSE;	//1 bit,Class Info Flag
@@ -167,6 +159,9 @@ struct CItemInfo
 													//20230131：之前为3个DWORD（未测试），现在改成4个DWORD（已测试）
 	MayExist<CTypeSpecificInfo>		pTpSpInfo;		//如果bSimple == FALSE，则此结构存在
 	MayExist<WORD>					iSimpleQty;		//v105 simple item quantity (when bSimple)
+	MayExist<BOOL>					bSimpleTailFirst;	//v105 simple tail: quantity-present bit
+	MayExist<BOOL>					bTrailQtySection;	//v105: trailing section after pad==0 peek
+	MayExist<BOOL>					bTrailQtyFlag;		//v105: hasTrailQuantity (even when FALSE)
 	MayExist<WORD>					iTrailQty;		//v105 trailing quantity after property list
 	BYTE							iPad;			//D2R里Simple物品最后的补偿
 	//Functions:
@@ -211,19 +206,7 @@ struct CD2Item
 	WORD	wVersion = 101;			//bit 48-57
 	BYTE	iUNKNOWN_09 = 0xA0;		//bit 43-50 (D2R)
 	BYTE	iLocation = 0;			//bit 58-60,0 = grid, 1 = equipped, 2 = on belt, 3 = ?, 4 = in hand(has been picked up by the mouse), 5 = ?, 6 = socket(glued into a socket), 7 = ?
-	BYTE	iPosition = 0;			/*bit 61-64,Body position,
-										01 = head(帽子)
-										02 = neck（项链）
-										03 = tors（衣服）
-										04 = rarm（右手，武器，盾），角色当前使用的武器，可能是I或II
-										05 = larm（左手，武器，盾），角色当前使用的武器
-										06 = lrin（左手指，戒指）
-										07 = rrin（右手指，戒指）
-										08 = belt（腰带）
-										09 = feet（鞋子）
-										0a = glov（手套）
-										0b = ralt（右手Alternative，Expansion Set only），角色当前没有使用的武器，可能是I或II
-										0c = lalt（左手Alternative，Expansion Set only），角色当前没有使用的武器*/
+	BYTE	iPosition = 0;			// bit 61-64, body slot when equipped (1=head .. 0xc=lalt)
 	BYTE	iColumn = 0;			//bit 65-68
 	BYTE	iRow = 0;				//bit 69-72
 	BYTE	iStoredIn = 1;			//bit 73-75,0 = equip/belt, 1 = inventory, 2 = ?, 3 = ?, 4 = cube, 5 = stash
@@ -253,12 +236,22 @@ struct CD2Item
 	int GemIndexMax() const;	//镶嵌宝石位置索引最大值，没有返回-1
 	BOOL IsBox() const { return pItemInfo.exist() && pItemInfo->IsBox(); }	//是否赫拉迪卡方块
 	BOOL HasPropertyList() const { return pItemInfo.exist() && pItemInfo->pTpSpInfo.exist(); }
+	void InvalidateRawSnapshot();
+	BOOL LayoutChangedFromSnapshot() const;
+	void InvalidateRawSnapshotIfMoved(BYTE loc, BYTE pos, BYTE col, BYTE row, BYTE storedIn);
 	void ReadData(CInBitsStream& bs, DWORD version);
 	void WriteData(COutBitsStream & bs, DWORD version) const;
 	BOOL ReadFile(CFile & file);
 	void WriteFile(CFile & file) const;
 private:
 	std::vector<BYTE>		vUnknownItem;	//如果不能识别物品,那么物品的数据将存在这里
+	std::vector<BYTE>		vRawSnapshot;	// raw item bytes for lossless save round-trip
+	BOOL					bUseRawSnapshot = FALSE;
+	BYTE					snap_iLocation = 0;
+	BYTE					snap_iPosition = 0;
+	BYTE					snap_iColumn = 0;
+	BYTE					snap_iRow = 0;
+	BYTE					snap_iStoredIn = 0;
 	const CItemMetaData *	pItemData = nullptr;	//物品的额外属性,大小,bHasDef,bNoDurability,bStacked,等.如果不能识别物品,pItemData = 0;
 };
 
