@@ -70,6 +70,8 @@ class CDlgCharItems : public CCharacterDialogBase
 
 	std::vector<GridView> m_vGridView;		//所有网格的信息
 	void DrawGrids(CPaintDC & dc);			//画所有网格
+	void DrawRegionLabels(CPaintDC & dc);	//各区域左上角标注名称
+	void DrawStashGridCoords(CPaintDC & dc);	//仓库网格行列号(1-based)
 	BOOL m_bHasCharacter = FALSE;			//是否加载了人物
 	BOOL m_bIsD2R = TRUE;					//是否D2 Resurrected
 	
@@ -79,7 +81,8 @@ class CDlgCharItems : public CCharacterDialogBase
 	DWORD m_dwWeaponSet = 0;				//人物的m_dwWeaponSet
 	BOOL m_bSecondHand = FALSE;				//UI是否显示II手武器
 	CButton m_chCorpseSecondHand;			//是否显示尸体的II手武器
-	void AddItemInGrid(const CD2Item & item, int body);		//将物品添加到网格中, body: 0-人物本身，1-尸体，2-雇佣兵，3-Golem
+	void AddItemInGrid(const CD2Item & item, int body, BOOL bFromSaveLoad = FALSE);	//将物品添加到网格中, body: 0-人物本身，1-尸体，2-雇佣兵，3-Golem
+	void AutoShowWeaponHandWithItems();	//show alt weapon set when primary hand slots are empty
 	CPoint GetItemPositionXY(const CItemView & view) const;	//得到物品的实际像素坐标
 	BOOL IsAlternativeWeapon() const { return m_bSecondHand != (m_dwWeaponSet != 0); }	//显示正手武器（false：iPosition=0x4）还是副手武器（true：iPosition=0xb）
 

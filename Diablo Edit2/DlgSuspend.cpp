@@ -18,7 +18,7 @@ enum { WHITE, BLUE, GREEN, RARE, UNIQUE, CRAFT, RED, GRAY };	//颜色索引
 
 const COLORREF	CDlgSuspend::FONT_COLOR[] = {
 	RGB(255,255,255),		//白色
-	RGB(0,0,255),			//蓝色
+	RGB(140, 190, 255),		//浅蓝色
 	RGB(0,255,0),			//绿色
 	RGB(255,255,0),			//黄金色
 	RGB(0x94,0x80,0x64),	//暗金色
@@ -91,9 +91,8 @@ LONG CDlgSuspend::GetItemInfo(const CD2Item * pItem, int iGems)
 		BYTE quality = pItem->Quality();
 		BYTE color = (meta.IsUnique ? UNIQUE : (meta.IsCraft ? CRAFT : (quality <= 3 ? (pItem->bEthereal ? GRAY : WHITE) : quality - 3)));
 		__Tokens name{ ::theApp.ItemName(meta.NameIndex) };
-		if (!pItem->bSimple) {
+		if (!pItem->bSimple && pItem->pItemInfo.exist() && pItem->pItemInfo->pExtItemInfo.exist()) {
 			ASSERT(1 <= quality && quality <= 8);
-			ASSERT(pItem->pItemInfo->pExtItemInfo.exist());
 			auto & extInfo = *pItem->pItemInfo->pExtItemInfo;
 			//Personalization
 			if (extInfo.sPersonName.exist())
@@ -137,53 +136,59 @@ LONG CDlgSuspend::GetItemInfo(const CD2Item * pItem, int iGems)
 				}
 			}
 		}
-		if (quality <= 3 && pItem->IsRuneWord()) {
-			int id = pItem->RuneWordId();
+		if (quality <= 3 && pItem->bRuneWord && pItem->pItemInfo.exist()
+				&& pItem->pItemInfo->pExtItemInfo.exist() && pItem->pItemInfo->pExtItemInfo->wRune.exist()) {
+			int id = pItem->pItemInfo->pExtItemInfo->wRune & 0xFFF;
 			CString name = ::theApp.RuneWordName(id);
 			AddMsg(UNIQUE, CSFormat(_T("%s (%d)"), name, id));
 			color = GRAY;
 		}
 		AddMsg(color, text(name));
 		//Defence or Attack
-		if (meta.HasDef) {				//有防御值
-			AddMsg(WHITE, CSFormat(::theApp.ItemSuspendUI(2), UINT(pItem->pItemInfo->pTpSpInfo->GetDefence())));
-		} else if (meta.Damage1Min) {	//单手伤害
-			AddMsg(WHITE, CSFormat(::theApp.ItemSuspendUI(3), meta.Damage1Min, meta.Damage1Max));
-		} else if (meta.Damage2Min)		//双手伤害
-			AddMsg(WHITE, CSFormat(::theApp.ItemSuspendUI(4), meta.Damage2Min, meta.Damage2Max));
-        //Quantity
-		if (meta.IsStacked) {
-			AddMsg(WHITE, CSFormat(::theApp.ItemSuspendUI(5), UINT(pItem->pItemInfo->pTpSpInfo->iQuantity)));
-		} else if (pItem->pItemInfo->IsGold())
-			AddMsg(WHITE, CSFormat(::theApp.ItemSuspendUI(5), UINT(pItem->pItemInfo->pGold->wQuantity)));
-		//Durability or Indestructible
-		if (meta.HasDur) {
-			if (!pItem->pItemInfo->pTpSpInfo->IsIndestructible()) {   //有耐久度
-				AddMsg(WHITE, CSFormat(::theApp.ItemSuspendUI(6),
-					UINT(pItem->pItemInfo->pTpSpInfo->iCurDur),
-					UINT(pItem->pItemInfo->pTpSpInfo->iMaxDurability)));
-			} else       //不可破坏
-				AddMsg(BLUE, ::theApp.ItemSuspendUI(7));
-		}
-        //Property
-		if (!pItem->bSimple) {
-			AddPropertyList(BLUE, pItem->dwVersion, pItem->pItemInfo->pTpSpInfo->stPropertyList);
+		if (pItem->HasPropertyList()) {
+			auto& spec = *pItem->pItemInfo->pTpSpInfo;
+			if (meta.HasDef) {				//有防御值
+				AddMsg(WHITE, CSFormat(::theApp.ItemSuspendUI(2), UINT(spec.GetDefence())));
+			} else if (meta.Damage1Min) {	//单手伤害
+				AddMsg(WHITE, CSFormat(::theApp.ItemSuspendUI(3), meta.Damage1Min, meta.Damage1Max));
+			} else if (meta.Damage2Min)		//双手伤害
+				AddMsg(WHITE, CSFormat(::theApp.ItemSuspendUI(4), meta.Damage2Min, meta.Damage2Max));
+			//Quantity
+			if (meta.IsStacked) {
+				AddMsg(WHITE, CSFormat(::theApp.ItemSuspendUI(5), UINT(spec.iQuantity)));
+			} else if (pItem->pItemInfo->IsGold())
+				AddMsg(WHITE, CSFormat(::theApp.ItemSuspendUI(5), UINT(pItem->pItemInfo->pGold->wQuantity)));
+			//Durability or Indestructible
+			if (meta.HasDur) {
+				if (!spec.IsIndestructible()) {   //有耐久度
+					AddMsg(WHITE, CSFormat(::theApp.ItemSuspendUI(6),
+						UINT(spec.iCurDur),
+						UINT(spec.iMaxDurability)));
+				} else       //不可破坏
+					AddMsg(BLUE, ::theApp.ItemSuspendUI(7));
+			}
+			//Property
+			AddPropertyList(BLUE, pItem->dwVersion, spec.stPropertyList);
 			if (pItem->IsSet()) {
-				auto & setProps = pItem->pItemInfo->pTpSpInfo->apSetProperty;
+				auto & setProps = spec.apSetProperty;
 				for (size_t i = 0; i < std::size(setProps); ++i)
 					if (setProps[i].exist())
 						AddPropertyList(GREEN, pItem->dwVersion, *setProps[i]);
-			} else if (pItem->IsRuneWord())
-				AddPropertyList(BLUE, pItem->dwVersion, *pItem->pItemInfo->pTpSpInfo->stRuneWordPropertyList);
+			} else if (pItem->HasRuneWordPropertyList())
+				AddPropertyList(BLUE, pItem->dwVersion, *spec.stRuneWordPropertyList);
+		} else if (pItem->pItemInfo->IsGold()) {
+			AddMsg(WHITE, CSFormat(::theApp.ItemSuspendUI(5), UINT(pItem->pItemInfo->pGold->wQuantity)));
 		}
         //Ethereal
         if(pItem->bEthereal)
 			AddMsg(BLUE,::theApp.ItemSuspendUI(8));
         //Socket
-		if (pItem->bSocketed) {
+		{
 			const int s = pItem->Sockets();
-			ASSERT(0 < s && iGems <= s);
-			AddMsg(BLUE, CSFormat(::theApp.ItemSuspendUI(9), iGems, s));
+			if (s > 0) {
+				ASSERT(iGems <= s);
+				AddMsg(BLUE, CSFormat(::theApp.ItemSuspendUI(9), iGems, s));
+			}
 		}
     }
 	if(!pItem->bIdentified)
@@ -207,9 +212,9 @@ void CDlgSuspend::OnPaint()
 	CPaintDC dc(this);
 	CRect rect;
 	GetClientRect(&rect);
-	CBrush bh(RGB(0,0,0));
+	CBrush bh(BACKGROUND_COLOR);
 	dc.FillRect(rect,&bh);
-	dc.SetBkColor(0);
+	dc.SetBkColor(BACKGROUND_COLOR);
 	rect.top = HEIGHT_PER_LINE / 2;
 	rect.bottom = rect.top + HEIGHT_PER_LINE;
 	for (auto & p : m_sItemMsg) {

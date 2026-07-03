@@ -282,8 +282,7 @@ void CDlgFoundry::ReadTypeSpecificInfo(CTypeSpecificInfo & spec, BOOL bRuneWord)
 	for (int i = 1; i <= 5; ++i)
 		if (spec.apSetProperty[i - 1].exist())
 			m_aProps[i].first = *spec.apSetProperty[i - 1];
-	if (bRuneWord) {
-		ASSERT(spec.stRuneWordPropertyList.exist());
+	if (bRuneWord && spec.stRuneWordPropertyList.exist()) {
 		m_aProps[6] = { *spec.stRuneWordPropertyList, TRUE };
 	}
 }
@@ -452,15 +451,25 @@ void CDlgFoundry::WriteTypeSpecificInfo(CTypeSpecificInfo & spec, const CItemMet
 	}else
 		spec.iCurDur.reset();
 	const int s2 = intOf(m_sExtSockets);
-	const int s1 = max(intOf(m_edSockets), s2 > 0 ? 1 : 0);
+	const int s1 = intOf(m_edSockets);
 	validate((0 <= s1 && 0 <= s2 && s1 + s2 <= MAX_SOCKETS), 31);
 	ASSERT(0 <= iGems);
 	validate(iGems <= s1 + s2, 48);
-	bSocketed = (s1 + s2 > 0);
-	if (bSocketed) {
-		spec.iSocket.ensure() = s1;
-	} else
+	// v105 RotW: sockets may live only in property #194 while header bSocketed stays clear.
+	if (s1 > 0) {
+		if (spec.iV105ArmorPad7.exist() || spec.iV105ArmorPad11.exist()) {
+			bSocketed = FALSE;
+			spec.iSocket.ensure() = s1;
+		} else {
+			bSocketed = TRUE;
+			spec.iSocket.ensure() = s1;
+		}
+	} else {
+		bSocketed = FALSE;
 		spec.iSocket.reset();
+		spec.iV105ArmorPad7.reset();
+		spec.iV105ArmorPad11.reset();
+	}
 	if (meta.IsStacked) {
 		spec.iQuantity.ensure() = intOf(m_edQuantity);
 		validate((spec.iQuantity < 512), 32);
@@ -1034,7 +1043,9 @@ void CDlgFoundry::OnBnClickedCheckRuneword() {
 
 void CDlgFoundry::OnEnChangeEditBaseSockets()
 {
-	//当扩展孔数大于0时，基础孔数至少为1
+	// Classic D2: base sockets required when ext sockets exist. RotW v105 allows ext-only (#194).
+	if (IsVersion105AndAbove(m_stItem.dwVersion))
+		return;
 	const int sockets = intOf(m_edSockets);
 	if (sockets < 1) {
 		const int extSockets = intOf(m_sExtSockets);

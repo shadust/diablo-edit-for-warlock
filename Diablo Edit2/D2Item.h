@@ -106,6 +106,7 @@ struct CExtItemInfo
 	MayExist<WORD>			wRune;			//16 bits,Rune word,if bRuneWord == TRUE;
 	//Personalized
 	MayExist<BYTE, 16>		sPersonName;	//和sEarName相同，每字符占7bits，以0x00结束,if bPersonalized == TRUE
+	MayExist<WORD>			wPersonalizedPad;	//v105 RotW: 16-bit field when bPersonalized+bRuneWord but not magic quality
 	//Monster ID
 	MayExist<WORD>			wMonsterID;		//10 bits,if sTypeName是身体器官
 	//Charm
@@ -127,7 +128,9 @@ struct CTypeSpecificInfo
 	MayExist<WORD>			iDefence;		//11 bits,实际防御值+10,if bHasDef = TRUE
 	MayExist<WORD>			iMaxDurability;	//8 bits,if bNoDurability == FALSE
 	MayExist<WORD>			iCurDur;		//9 bits,if iMaxDur > 0
-	MayExist<BYTE>			iSocket;		//4 bits,基础孔数(0-6),属性列表里可以有附加孔数(总数不超过6),if bSocketed = TRUE
+	MayExist<BYTE>			iSocket;		//4 bits,基础孔数(0-6); header bSocketed 或 v105 HasDef 铠甲
+	MayExist<BYTE>			iV105ArmorPad7;	//v105: 7 bits between dur and iSocket when header bSocketed is clear
+	MayExist<WORD>			iV105ArmorPad11;	//v105 RotW ya7: 11 bits between bHasRand and def/dur
 	MayExist<WORD>			iQuantity;		//9 bits, stacked items; v105+ uses optional quantity flag
 	MayExist<BOOL, 5>		aHasSetPropList;//5 bits,if iQuality == 5 
 	//Rune Word Property
@@ -141,8 +144,8 @@ struct CTypeSpecificInfo
 	int GetDefence() const { ASSERT(iDefence.exist()); return iDefence - 10; }
 	void SetDefence(int def) { iDefence.ensure() = def + 10; }
 	BOOL IsIndestructible() const;
-	void ReadData(CInBitsStream& bs, DWORD version, BOOL bHasDef, BOOL bHasDur, BOOL bSocketed, BOOL bIsStacked, BOOL bIsSet, BOOL bRuneWord);
-	void WriteData(COutBitsStream& bs, DWORD version, BOOL bHasDef, BOOL bHasDur, BOOL bSocketed, BOOL bIsStacked, BOOL bIsSet, BOOL bRuneWord) const;
+	void ReadData(CInBitsStream& bs, DWORD version, BOOL bHasDef, BOOL bHasDur, BOOL bSocketed, BOOL bIsStacked, BOOL bIsSet, BOOL bRuneWord, BOOL bV105Ya7Sockets = FALSE);
+	void WriteData(COutBitsStream& bs, DWORD version, BOOL bHasDef, BOOL bHasDur, BOOL bSocketed, BOOL bIsStacked, BOOL bIsSet, BOOL bRuneWord, BOOL bV105Ya7Sockets = FALSE) const;
 };
 
 //ItemInfo
@@ -164,6 +167,9 @@ struct CItemInfo
 	MayExist<BOOL>					bTrailQtyFlag;		//v105: hasTrailQuantity (even when FALSE)
 	MayExist<WORD>					iTrailQty;		//v105 trailing quantity after property list
 	BYTE							iPad;			//D2R里Simple物品最后的补偿
+	BOOL							bHuffmanRemapped = FALSE;	// display type != on-disk Huffman code
+	BOOL							bRotWV105TbkArmor = FALSE;	// v105 RotW: on-disk Huffman "tbk " body armor
+	BYTE							sHuffmanTypeName[4] = {};	// original Huffman type when remapped
 	//Functions:
 	explicit CItemInfo(const CItemMetaData * meta = 0);
 	const CItemMetaData * ReadData(CInBitsStream & bs, DWORD version, BOOL bSimple, BOOL bRuneWord, BOOL bPersonalized, BOOL bSocketed);
@@ -174,7 +180,13 @@ struct CItemInfo
 	BOOL IsBox() const { return ::memcmp(sTypeName, "box ", sizeof sTypeName) == 0; }			//是否赫拉迪卡方块
 	int RuneWordId() const { ASSERT(pExtItemInfo.exist()); return pExtItemInfo->RuneWordId(); }
 	int Gems() const { return (pExtItemInfo.exist() ? pExtItemInfo->Gems() : 0); }
-	int Sockets() const { return (pTpSpInfo.exist() ? pTpSpInfo->TotalSockets() : 0); }
+	int Sockets() const {
+		if (!pTpSpInfo.exist())
+			return 0;
+		if (bRotWV105TbkArmor)
+			return min(MAX_SOCKETS, (pTpSpInfo->iSocket.exist() ? int(pTpSpInfo->iSocket) : 0));
+		return pTpSpInfo->TotalSockets();
+	}
 };
 
 struct CD2Item
@@ -194,6 +206,7 @@ struct CD2Item
 	BOOL	bBadEquipped = FALSE;	//bit 30
 	BOOL	bUNKNOWN_04 = FALSE;	//bit 31
 	BOOL	bEar = FALSE;			//bit 32
+	BOOL	bPhantomEar = FALSE;	//misaligned/garbage ear slot (not a real PvP ear)
 	BOOL	bNewbie = FALSE;		//bit 33
 	BYTE	iUNKNOWN_05 = 0;		//bit 34-36
 	BOOL	bSimple = TRUE;			//bit 37
@@ -227,11 +240,19 @@ struct CD2Item
 		return pItemData->IsUnique ? 7 : 2;
 	}
 	BOOL IsSet() const { return pItemInfo.exist() && pItemInfo->IsSet(); }
-	BOOL IsRuneWord() const { return bRuneWord; }
+	BOOL HasRuneWordPropertyList() const {
+		return pItemInfo.exist() && pItemInfo->pTpSpInfo.exist()
+			&& pItemInfo->pTpSpInfo->stRuneWordPropertyList.exist();
+	}
+	// True only when runeword bonus properties were parsed (magic quality), not RotW header flags alone.
+	BOOL IsRuneWord() const { return HasRuneWordPropertyList(); }
 	BOOL IsEditable() const { return TRUE; }
-	int RuneWordId() const { ASSERT(IsRuneWord() && pItemInfo.exist()); return pItemInfo->RuneWordId(); }
+	int RuneWordId() const {
+		ASSERT(pItemInfo.exist() && pItemInfo->pExtItemInfo.exist() && pItemInfo->pExtItemInfo->wRune.exist());
+		return pItemInfo->pExtItemInfo->wRune & 0xFFF;
+	}
 	int Gems() const { return (pItemInfo.exist() ? pItemInfo->Gems() : 0); }
-	int Sockets() const { return (bSocketed && pItemInfo.exist() ? pItemInfo->Sockets() : 0); }	//物品的孔数总和（包括属性增加的孔）
+	int Sockets() const { return (pItemInfo.exist() ? pItemInfo->Sockets() : 0); }	//孔数总和（含属性 #194 扩展孔；v105 可不设 header bSocketed）
 	CString ItemName() const;
 	int GemIndexMax() const;	//镶嵌宝石位置索引最大值，没有返回-1
 	BOOL IsBox() const { return pItemInfo.exist() && pItemInfo->IsBox(); }	//是否赫拉迪卡方块
@@ -239,6 +260,7 @@ struct CD2Item
 	void InvalidateRawSnapshot();
 	BOOL LayoutChangedFromSnapshot() const;
 	void InvalidateRawSnapshotIfMoved(BYTE loc, BYTE pos, BYTE col, BYTE row, BYTE storedIn);
+	void EnsureUniqueIdentity();	// new item GUID for copy/import (D2R dedupes duplicate GUIDs)
 	void ReadData(CInBitsStream& bs, DWORD version);
 	void WriteData(COutBitsStream & bs, DWORD version) const;
 	BOOL ReadFile(CFile & file);

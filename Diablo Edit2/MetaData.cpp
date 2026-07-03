@@ -71,6 +71,8 @@ pair<BOOL, DWORD> CPropertyMetaDataItem::GetValue(const std::vector<int> & param
 
 // class CPropertyMetaData
 
+static const CPropertyMetaDataItem s_emptyPropertyMetaDataItem;
+
 void CPropertyMetaData::addData(const CPropertyMetaDataItem& item) {
 	//保证元素按照verMin_递减排列
 	auto wh = data_.begin();
@@ -83,7 +85,8 @@ const CPropertyMetaDataItem& CPropertyMetaData::findData(DWORD version) const {
 	for (auto& item : data_)
 		if (item.matchVersion(version))
 			return item;
-	ASSERT(!data_.empty());
+	if (data_.empty())
+		return s_emptyPropertyMetaDataItem;
 	return data_.back();
 }
 

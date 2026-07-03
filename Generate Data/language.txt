@@ -840,115 +840,115 @@
 	Assassin	刺客	刺客
 	Warlock	术士	術士
 *=======================以下是物品名称			
-	Elixir		靈藥
-	Healing Potion		一股邪惡力量
-	Mana Potion		一股邪惡力量
-	Full Healing Potion		一股邪惡力量
-	Full Mana Potion		一股邪惡力量
-	Stamina Potion		體力藥劑
-	Antidote Potion		解毒藥劑
-	Rejuvenation Potion		回復活力藥劑
-	Full Rejuvenation Potion		全面回復活力藥劑
-	Thawing Potion		溶解藥劑
-	Town Portal Book		城鎮傳送之書
-	Identify Book		辨識之書
-	Amulet		護身符
-	Top of The Horadric Staff		赫拉迪克之杖頂端
-	Ring		戒指
-	Gold		黃金
-	Scroll of Jnifuss		艾尼弗斯卷軸
-	Key To The Cairn Stones		石塚之鑰
-	Arrows		箭矢
-	Torch		火焰
-	Bolts		十字弓彈
-	Town Portal Scroll		城鎮傳送卷軸
-	Identify Scroll		辨識卷軸
-	Heart		心臟
-	Brain		腦
-	Jawbone		顎骨
-	Eye		眼球
-	Horn		角
+	Elixir	灵药	靈藥
+	Healing Potion	治疗药剂	一股邪惡力量
+	Mana Potion	法力药剂	一股邪惡力量
+	Full Healing Potion	一股邪恶力量	一股邪惡力量
+	Full Mana Potion	一股邪恶力量	一股邪惡力量
+	Stamina Potion	耐力药剂	體力藥劑
+	Antidote Potion	解毒药剂	解毒藥劑
+	Rejuvenation Potion	回复活力药剂	回復活力藥劑
+	Full Rejuvenation Potion	全面回复活力药剂	全面回復活力藥劑
+	Thawing Potion	融解药剂	溶解藥劑
+	Town Portal Book	城镇传送之书	城鎮傳送之書
+	Identify Book	辨识之书	辨識之書
+	Amulet	诺克兰的遗物	護身符
+	Top of The Horadric Staff	赫拉迪克之杖顶端	赫拉迪克之杖頂端
+	Ring	纳格尔之戒	戒指
+	Gold	金币	黃金
+	Scroll of Jnifuss	艾尼弗斯卷轴	艾尼弗斯卷軸
+	Key To The Cairn Stones	石冢之钥	石塚之鑰
+	Arrows	箭矢	箭矢
+	Torch	火焰	火焰
+	Bolts	十字弓弹	十字弓彈
+	Town Portal Scroll	城镇传送卷轴	城鎮傳送卷軸
+	Identify Scroll	辨识卷轴	辨識卷軸
+	Heart	心脏	心臟
+	Brain	脑	腦
+	Jawbone	颚骨	顎骨
+	Eye	眼球	眼球
+	Horn	角	角
 	Diablo's Horn	暗黑破坏神之角	暗黑破壞神之角
-	Tail		尾巴
-	Flag		旗幟
+	Tail	尾巴	尾巴
+	Flag	旗帜	旗幟
 	Standard of Heroes	英雄旗帜	英雄旗幟
-	Fang		尖牙
-	Quill		硬毛
-	Soul		靈魂
-	Scalp		頭皮
-	Spleen		脾臟
-	Key		鑰匙
-	The Black Tower Key		黑塔之鑰
+	Fang	尖牙	尖牙
+	Quill	硬毛	硬毛
+	Soul	灵魂	靈魂
+	Scalp	头皮	頭皮
+	Spleen	脾脏	脾臟
+	Key	钥匙	鑰匙
+	The Black Tower Key	黑塔之钥	黑塔之鑰
 	Key of Terror	恐惧之钥	恐懼之鑰
 	Key of Hate	憎恨之钥	憎恨之鑰
 	Key of Destruction	毁灭之钥	毀滅之鑰
-	Potion of Life		生命藥劑
-	Jade Figurine		玉製小人
-	Gold Bird		黃金鳥
-	Lam esen's tome		藍.伊森之書
-	Horadric Cube		赫拉迪克方塊
-	Horadric Scroll		赫拉迪克卷軸
-	Mephisto SoulStone		墨菲斯托的靈魂之石
-	Book of Skill		技能之書
-	Khalim Eye		克林姆的眼球
+	Potion of Life	生命药剂	生命藥劑
+	Jade Figurine	玉制小人	玉製小人
+	Gold Bird	黄金鸟	黃金鳥
+	Lam esen's tome	兰姆·艾森之书	藍.伊森之書
+	Horadric Cube	赫拉迪克魔盒	赫拉迪克方塊
+	Horadric Scroll	赫拉迪克卷轴	赫拉迪克卷軸
+	Mephisto SoulStone	墨菲斯托的灵魂之石	墨菲斯托的靈魂之石
+	Book of Skill	技能之书	技能之書
+	Khalim Eye	克林姆的眼球	克林姆的眼球
 	Baal's Eye	巴尔之眼	巴爾之眼
-	Khalim Heart		克林姆的心臟
-	Khalim Brain		克林姆的大腦
+	Khalim Heart	克林姆的心脏	克林姆的心臟
+	Khalim Brain	克林姆的大脑	克林姆的大腦
 	Mephisto's Brain	墨菲斯托之脑	墨菲斯托之腦
-	Ear		耳朵
-	Chipped Amethyst		碎裂的紫寶石
-	Flawed Amethyst		裂開的紫寶石
-	Amethyst		紫寶石
-	Flawless Amethyst		無瑕疵的紫寶石
-	Perfect Amethyst		完美的紫寶石
-	Chipped Topaz		碎裂的黄寶石
-	Flawed Topaz		裂開的黄寶石
-	Topaz		黄寶石
-	Flawless Topaz		無瑕疵的黄寶石
-	Perfect Topaz		完美的黄寶石
-	Chipped Saphire		碎裂的藍寶石
-	Flawed Saphire		裂開的藍寶石
-	Saphire		藍寶石
-	Flawless Saphire		無瑕疵的藍寶石
-	Perfect Saphire		完美的藍寶石
-	Chipped Emerald		碎裂的綠寶石
-	Flawed Emerald		裂開的綠寶石
-	Emerald		綠寶石
-	Flawless Emerald		無瑕疵的綠寶石
-	Perfect Emerald		完美的綠寶石
-	Chipped Ruby		碎裂的紅寶石
-	Flawed Ruby		裂開的紅寶石
-	Ruby		紅寶石
-	Flawless Ruby		無瑕疵的紅寶石
-	Perfect Ruby		完美的紅寶石
-	Chipped Diamond		碎裂的鑽石
-	Flawed Diamond		裂開的鑽石
-	Diamond		鑽石
-	Flawless Diamond		無瑕疵的鑽石
-	Perfect Diamond		完美的鑽石
-	Minor Healing Potion		輕微治療藥劑
-	Light Healing Potion		輕型治療藥劑
-	Healing Potion		治療藥劑
-	Greater Healing Potion		強力藥劑
-	Super Healing Potion		超級治療藥劑
-	Minor Mana Potion		輕微法力藥劑
-	Light Mana Potion		輕型法力藥劑
-	Mana Potion		法力藥劑
-	Greater Mana Potion		強力法力藥劑
-	Super Mana Potion		超級法力藥劑
-	Chipped Skull		碎裂的骷髏
-	Flawed Skull		裂開的骷髏
-	Skull		骷髏
-	Flawless Skull		無瑕疵的骷髏
-	Perfect Skull		完美的骷髏
-	Herb		藥草
-	Small Charm		小護身符
-	Large Charm		大型護身符
-	Grand Charm		超大型護身符
-	Small Red Potion		一股邪惡力量
-	Large Red Potion		一股邪惡力量
-	Small Blue Potion		一股邪惡力量
-	Large Blue Potion		一股邪惡力量
+	Ear	耳	耳朵
+	Chipped Amethyst	碎裂的紫宝石	碎裂的紫寶石
+	Flawed Amethyst	裂开的紫宝石	裂開的紫寶石
+	Amethyst	紫宝石	紫寶石
+	Flawless Amethyst	无瑕的紫宝石	無瑕疵的紫寶石
+	Perfect Amethyst	完美的紫宝石	完美的紫寶石
+	Chipped Topaz	碎裂的黄宝石	碎裂的黄寶石
+	Flawed Topaz	裂开的黄宝石	裂開的黄寶石
+	Topaz	黄宝石	黄寶石
+	Flawless Topaz	无瑕的黄宝石	無瑕疵的黄寶石
+	Perfect Topaz	完美的黄宝石	完美的黄寶石
+	Chipped Saphire	碎裂的蓝宝石	碎裂的藍寶石
+	Flawed Saphire	裂开的蓝宝石	裂開的藍寶石
+	Saphire	蓝宝石	藍寶石
+	Flawless Saphire	无瑕疵的蓝宝石	無瑕疵的藍寶石
+	Perfect Saphire	完美的蓝宝石	完美的藍寶石
+	Chipped Emerald	碎裂的绿宝石	碎裂的綠寶石
+	Flawed Emerald	裂开的绿宝石	裂開的綠寶石
+	Emerald	绿宝石	綠寶石
+	Flawless Emerald	无瑕的绿宝石	無瑕疵的綠寶石
+	Perfect Emerald	完美的绿宝石	完美的綠寶石
+	Chipped Ruby	碎裂的红宝石	碎裂的紅寶石
+	Flawed Ruby	裂开的红宝石	裂開的紅寶石
+	Ruby	红宝石	紅寶石
+	Flawless Ruby	无瑕的红宝石	無瑕疵的紅寶石
+	Perfect Ruby	完美的红宝石	完美的紅寶石
+	Chipped Diamond	碎裂的钻石	碎裂的鑽石
+	Flawed Diamond	裂开的钻石	裂開的鑽石
+	Diamond	钻石	鑽石
+	Flawless Diamond	无瑕的钻石	無瑕疵的鑽石
+	Perfect Diamond	完美的钻石	完美的鑽石
+	Minor Healing Potion	轻微治疗药剂	輕微治療藥劑
+	Light Healing Potion	轻型治疗药剂	輕型治療藥劑
+	Healing Potion	治疗药剂	治療藥劑
+	Greater Healing Potion	强力药剂	強力藥劑
+	Super Healing Potion	超级治疗药剂	超級治療藥劑
+	Minor Mana Potion	轻微法力药剂	輕微法力藥劑
+	Light Mana Potion	轻型法力药剂	輕型法力藥劑
+	Mana Potion	法力药剂	法力藥劑
+	Greater Mana Potion	强力法力药剂	強力法力藥劑
+	Super Mana Potion	超级法力药剂	超級法力藥劑
+	Chipped Skull	碎裂的骷髅	碎裂的骷髏
+	Flawed Skull	裂开的骷髅	裂開的骷髏
+	Skull	骷髅	骷髏
+	Flawless Skull	无瑕疵的头骨宝石	無瑕疵的骷髏
+	Perfect Skull	完美的头骨宝石	完美的骷髏
+	Herb	药草	藥草
+	Small Charm	毁灭	小護身符
+	Large Charm	地狱火炬	大型護身符
+	Grand Charm	基德的好运	超大型護身符
+	Small Red Potion	一股邪恶力量	一股邪惡力量
+	Large Red Potion	一股邪恶力量	一股邪惡力量
+	Small Blue Potion	一股邪恶力量	一股邪惡力量
+	Large Blue Potion	一股邪恶力量	一股邪惡力量
 	El Rune (1)	符文：El (1)	符文：El (1)
 	Eld Rune (2)	符文：Eld (2)	符文：Eld (2)
 	Tir Rune (3)	符文：Tir (3)	符文：Tir (3)
@@ -982,523 +982,578 @@
 	Jah Rune (31)	符文：Jah (31)	符文：Jah (31)
 	Cham Rune (32)	符文：Cham (32)	符文：Cham (32)
 	Zod Rune (33)	符文：Zod (33)	符文：Zod (33)
-	Jewel		寶石
-	Malah's Potion		馬拉之藥
-	Scroll of Knowledge		知識卷軸
-	Scroll of Resistances		抵抗卷軸
+	Jewel	彩虹魔石	寶石
+	Malah's Potion	马拉之药	馬拉之藥
+	Scroll of Knowledge	知识卷轴	知識卷軸
+	Scroll of Resistances	抵抗卷轴	抵抗卷軸
 	Token of Absolution	赦免徽章	赦免徽章
 	Twisted Essence of Destruction	溃烂的毁灭精华	潰爛的毀滅精華
 	Twisted Essence of Terror	燃烧的恐惧精华	燃燒的恐懼精華
 	Twisted Essence of Hatred	充盈的憎恨精华	充盈的憎恨精華
 	Twisted Essence of Suffering	扭曲的苦痛精华	扭曲的苦痛精華
-	Cap		
-	Skull Cap		
-	Helm		
-	Full Helm		
-	Great Helm		
-	Crown		
-	Mask		
-	Bone Helm		
-	War Hat		
-	Sallet		
-	Casque		
-	Basinet		
-	Winged Helm		
-	Grand Crown		
-	Death Mask		
-	Grim Helm		
-	Shako		
-	Hydraskull		
-	Armet		
-	Giant Conch		
-	Spired Helm		
-	Corona		
-	Demonhead		
-	Bone Visage		
-	Circlet		
-	Coronet		
-	Tiara		
-	Diadem		
-	Jawbone Cap		
-	Fanged Helm		
-	Horned Helm		
-	Assault Helmet		
-	Avenger Guard		
-	Jawbone Visor		
-	Lion Helm		
-	Range Mask		
-	Savage Helmet		
-	Slayer Guard		
-	Carnage Helm		
-	Fury Visor		
-	Destroyer Helm		
-	Conqueror Crown		
-	Guardian Crown		
-	Wolf Head		
-	Hawk Helm		
-	Antlers		
-	Falcon Mask		
-	Spirit Mask		
-	Alpha Helm		
-	Griffon Headdress		
-	Hunter's Guise		
-	Sacred Feathers		
-	Totemic Mask		
-	Blood Spirit		
-	Sun Spirit		
-	Earth Spirit		
-	Sky Spirit		
-	Dream Spirit		
-	Leather Gloves		
-	Heavy Gloves		
-	Chain Gloves		
-	Light Gauntlets		
-	Gauntlets		
-	Demonhide Gloves		
-	Sharkskin Gloves		
-	Heavy Bracers		
-	Battle Gauntlets		
-	War Gauntlets		
-	Bramble Mitts		
-	Vampirebone Gloves		
-	Vambraces		
-	Crusader Gauntlets		
-	Ogre Gauntlets		
-	Boots		
-	Heavy Boots		
-	Chain Boots		
-	Light Plated Boots		
-	Greaves		
-	Demonhide Boots		
-	Sharkskin Boots		
-	Mesh Boots		
-	Battle Boots		
-	War Boots		
-	Wyrmhide Boots		
-	Scarabshell Boots		
-	BoneWeave Boots		
-	Mirrored Boots		
-	Myrmidon Greaves		
-	Sash		
-	Light Belt		
-	Belt		
-	Heavy Belt		
-	Plated Belt		
-	Demonhide Sash		
-	Sharkskin Belt		
-	Mesh Belt		
-	Battle Belt		
-	War Belt		
-	Spiderweb Sash		
-	Vampirefang Belt		
-	Mithril Coil		
-	Troll Belt		
-	Colossus Girdle		
-	Quilted Armor		
-	Leather Armor		
-	Hard Leather Armor		
-	Studded Leather		
-	Ring Mail		
-	Scale Mail		
-	Chain Mail		
-	Breast Plate		
-	Splint Mail		
-	Plate Mail		
-	Field Mail		
-	Gothic Plate		
-	Full Plate Mail		
-	Ancient Armor		
-	Light Plate		
-	Ghost Armor		
-	Serpentskin Armor		
-	Demonhide Armor		
-	Trellised Armor		
-	Linked Mail		
-	Tigulated Mail		
-	Mesh Armor		
-	Cuirass		
-	Russet Armor		
-	Templar Coat		
-	Sharktooth Armor		
-	Embossed Plate		
-	Chaos Armor		
-	Ornate Plate		
-	Mage Plate		
-	Dusk Shroud		
-	Wyrmhide		
-	Scarab Husk		
-	Wire Fleece		
-	Diamond Mail		
-	Loricated Mail		
-	Boneweave		
-	Great Hauberk		
-	Balrog Skin		
-	Hellforge Plate		
-	Kraken Shell		
-	Lacquered Plate		
-	Shadow Plate		
-	Sacred Armor		
-	Archon Plate		
-	Buckler		
-	Small Shield		
-	Large Shield		
-	Kite Shield		
-	Tower Shield		
-	Gothic Shield		
-	Bone Shield		
-	Spiked Shield		
-	Defender		
-	Round Shield		
-	Scutum		
-	Dragon Shield		
-	Pavise		
-	Ancient Shield		
-	Grim Shield		
-	Barbed Shield		
-	Heater		
-	Luna		
-	Hyperion		
-	Monarch		
-	Aegis		
-	Ward		
-	Troll Nest		
-	Blade Barrier		
-	Targe		
-	Rondache		
-	Heraldic Shield		
-	Aerin Shield		
-	Crown Shield		
-	Akaran Targe		
-	Akaran Rondache		
-	Protector Shield		
-	Gilded Shield		
-	Royal Shield		
-	Sacred Targe		
-	Sacred Rondache		
-	Kurast Shield		
-	Zakarum Shield		
-	Vortex Shield		
-	Preserved Head		
-	Zombie Head		
-	Unraveller Head		
-	Gargoyle Head		
-	Demon Head		
-	Mummified Trophy		
-	Fetish Trophy		
-	Sexton Trophy		
-	Cantor Trophy		
-	Hierophant Trophy		
-	Minion Skull		
-	Hellpawn Skull		
-	Overseer Skull		
-	Succubus Skull		
-	Bloodlord Skull		
-	Hand Axe		
-	Axe		
-	Double Axe		
-	Military Pick		
-	War Axe		
-	Large Axe		
-	Broad Axe		
-	Battle Axe		
-	Great Axe		
-	Gaint Axe		
-	Hatchet		
-	Cleaver		
-	Twin Axe		
-	Crowbill		
-	Naga		
-	Military Axe		
-	Bearded Axe		
-	Tabar		
-	Gothic Axe		
-	Ancient Axe		
-	Tomahawk		
-	Small Crescent		
-	Ettin Axe		
-	War Spike		
-	Berserker Axe		
-	Feral Axe		
-	Silver-Edged Axe		
-	Decapitator		
-	Champion Axe		
-	Glorious Axe		
-	Wand		
-	Yew Wand		
-	Bone Wand		
-	Grim Wand		
-	Burnt Wand		
-	Petrified Wand		
-	Tomb Wand		
-	Grave Wand		
-	Polished Wand		
-	Ghost Wand		
-	Lich Wand		
-	Unearthed Wand		
-	Club		
-	Spiked Club		
-	Mace		
-	Morning Star		
-	Flail		
-	War Hammer		
-	Maul		
-	Great Maul		
-	Cudgel		
-	Barbed Club		
-	Flanged Mace		
-	Jagged Star		
-	Knout		
-	Battle Hammer		
-	War Club		
-	Martel De Fer		
-	Truncheon		
-	Tyrant Club		
-	Reinforced Mace		
-	Devil Star		
-	Scourge		
-	Legendary Mallet		
-	Ogre Maul		
-	Thunder Maul		
-	Scepter		
-	Grand Scepter		
-	War Scepter		
-	Rune Scepter		
-	Holy Water Sprinkler		
-	Divine Scepter		
-	Mighty Scepter		
-	Seraph Rod		
-	Caduceus		
-	Short Sword		
-	Scimitar		
-	Sabre		
-	Falchion		
-	Crystal Sword		
-	Broad Sword		
-	Long Sword		
-	War Sword		
-	Tow Handed Sword		
-	Claymore		
-	Giant Sword		
-	Bastard Sword		
-	Flamberge		
-	Great Sword		
-	Dagger		
-	Dirk		
-	Kris		
-	Blade		
-	Gladius		
-	Cutlass		
-	Shamshir		
-	Tulwar		
-	Dimensional Blade		
-	Battle Sword		
-	Rune Sword		
-	Ancient Sword		
-	Espandon		
-	Dacian Falx		
-	Tusk Sword		
-	Gothic Sword		
-	Zweihander		
-	Executioner Sword		
-	Poignard		
-	Rondel		
-	Cinquedeas		
-	Stiletto		
-	Falcata		
-	Ataghan		
-	Elegant Blade		
-	Hydra Edge		
-	Phase Blade		
-	Conquest Sword		
-	Cryptic Sword		
-	Mythical Sword		
-	Legend Sword		
-	Highland Blade		
-	Balrog Blade		
-	Champion Sword		
-	Colossus Sword		
-	Colossus Blade		
-	Bone Knife		
-	Mithril Point		
-	Fanged Knife		
-	Legend Spike		
-	Throwing Knife		
-	Throwing Axe		
-	Balanced Knife		
-	Balanced Axe		
-	Battle Dart		
-	Francisca		
-	War Dart		
-	Hurlbat		
-	Flying Knife		
-	Flying Axe		
-	Winged Knife		
-	Winged Axe		
-	Javelin		
-	Pilum		
-	Short Spear		
-	Glaive		
-	Throwing Spear		
-	War Javelin		
-	Great Pilum		
-	Simbilan		
-	Spiculum		
-	Harpoon		
-	Hyperion Javelin		
-	Stygian Pilum		
-	Balrog Spear		
-	Ghost Glaive		
-	Winged Harpoon		
-	Spear		
-	Trident		
-	Brandistock		
-	Spetum		
-	Pike		
-	Bardiche		
-	Voulge		
-	Scythe		
-	Poleaxe		
-	Halberd		
-	War Scythe		
-	War Spear		
-	Fuscina		
-	War Fork		
-	Yari		
-	Lance		
-	Lochaber Axe		
-	Bill		
-	Battle Scythe		
-	Partizan		
-	Bec-de-Corbin		
-	Grim Scythe		
-	Hyperion Spear		
-	Stygain Pike		
-	Mancatcher		
-	Ghost Spear		
-	War Pike		
-	Ogre Axe		
-	Colossus Voulge		
-	Thresher		
-	Cryptic Axe		
-	Great Poleaxe		
-	Giant Thresher		
-	Short Staff		
-	Long Staff		
-	Ganrled Staff		
-	Battle Staff		
-	War Staff		
-	Jo Staff		
-	Quarter Staff		
-	Cedar Staff		
-	Gothic Staff		
-	Rune Staff		
-	Walking Stick		
-	Stalagmite		
-	Elder Staff		
-	Shillelagh		
-	Archon Staff		
-	Short Bow		
-	Hunter's Bow		
-	Long Bow		
-	Composite Bow		
-	Short Battle Bow		
-	Long Battle Bow		
-	Short War Bow		
-	Long War Bow		
-	Light Crossbow		
-	Crossbow		
-	Heavy Crossbow		
-	Repeating Crossbow		
-	Edge Bow		
-	Razor Bow		
-	Cedar Bow		
-	Double Bow		
-	Short Siege Bow		
-	Large Siege Bow		
-	Rune Bow		
-	Gothic Bow		
-	Arbalest		
-	Siege Crossbow		
-	Ballista		
-	Chu-ko-Nu		
-	Spider Bow		
-	Blade Bow		
-	Shadow Bow		
-	Great Bow		
-	Diamond Bow		
-	Crusader Bow		
-	Ward Bow		
-	Hydra Bow		
-	Pellet Bow		
-	Gorgon Crossbow		
-	Colossus Crossbow		
-	Demon Crossbow		
-	Rancid Gas Potion		
-	Oil Potion		
-	Choking Gas Potion		
-	Exploding Potion		
-	Strangling Gas Potion		
-	Fulminating Potion		
-	Decoy Gidbinn		
-	The Gidbinn		
-	Wirt's Leg		
-	Horadric Malus		
-	Hell Forge Hammer		
-	Horadric Staff		
-	Staff Of Kings		
-	Khalim's Flail		
-	Khalim's Will		
-	Katar		
-	Wrist Blade		
-	Hatchet Hands		
-	Cestus		
-	Claws		
-	Blade Talons		
-	Scissors Katar		
-	Quhab		
-	Wrist Spike		
-	Fascia		
-	Hand Scythe		
-	Greater Claws		
-	Greater Talons		
-	Scissors Quhab		
-	Suwayyah		
-	Wrist Sword		
-	War Fist		
-	Battle Cestus		
-	Feral Claws		
-	Runic Talons		
-	Scissors Suwayyah		
-	Eagle Orb		
-	Sacred Globe		
-	Smoked Sphere		
-	Clasped Orb		
-	Jared's Stone		
-	Glowing Orb		
-	Crystalline Globe		
-	Cloudy Sphere		
-	Sparkling Ball		
-	Swirling Crystal		
-	Heavenly Stone		
-	Eldritch Orb		
-	Demon Heart		
-	Vortex Orb		
-	Dimensional Shard		
-	Stag Bow		
-	Reflex Bow		
-	Maiden Spear		
-	Maiden Pike		
-	Maiden Javelin		
-	Ashwood Bow		
-	Ceremonial Bow		
-	Ceremonial Spear		
-	Ceremonial Pike		
-	Ceremonial Javelin		
-	Matriarchal Bow		
-	Grand Matron Bow		
-	Matriarchal Spear		
-	Matriarchal Pike		
-	Matriarchal Javelin		
+	Cap	软帽	
+	Skull Cap	骷髅帽	
+	Helm	头盔	
+	Full Helm	全护盔	
+	Great Helm	重盔	
+	Crown	王冠	
+	Mask	覆面甲	
+	Bone Helm	骨盔	
+	War Hat	战争帽	
+	Sallet	轻盔	
+	Casque	护鼻盔	
+	Basinet	喙面盔	
+	Winged Helm	女武神之翼	
+	Grand Crown	宝冠盔	
+	Death Mask	死者面甲	
+	Grim Helm	恐怖头盔	
+	Shako	军帽	
+	Hydraskull	多头蛇颅	
+	Armet	武装盔	
+	Giant Conch	巨贝盔	
+	Spired Helm	塔盔	
+	Corona	宝冠	
+	Demonhead	恶魔面甲	
+	Bone Visage	白骨面甲	
+	Circlet	头环	
+	Coronet	头冠	
+	Tiara	冠冕	
+	Diadem	权冠	
+	Jawbone Cap	颚骨帽	
+	Fanged Helm	牙骨盔	
+	Horned Helm	长角盔	
+	Assault Helmet	强攻盔	
+	Avenger Guard	复仇者头盔	
+	Jawbone Visor	颚骨面甲	
+	Lion Helm	狮盔	
+	Range Mask	盛怒面甲	
+	Savage Helmet	野蛮头盔	
+	Slayer Guard	杀戮者头盔	
+	Carnage Helm	屠戮盔	
+	Fury Visor	怒火面甲	
+	Destroyer Helm	毁灭者头盔	
+	Conqueror Crown	征服者王冠	
+	Guardian Crown	守护者王冠	
+	Wolf Head	狼头	
+	Hawk Helm	鹰盔	
+	Antlers	鹿角盔	
+	Falcon Mask	鹰隼面甲	
+	Spirit Mask	狼灵面具	
+	Alpha Helm	头狼盔	
+	Griffon Headdress	狮鹫头饰	
+	Hunter's Guise	猎人伪装	
+	Sacred Feathers	圣羽盔	
+	Totemic Mask	图腾面具	
+	Blood Spirit	鲜血之灵	
+	Sun Spirit	太阳之灵	
+	Earth Spirit	大地之灵	
+	Sky Spirit	天空之灵	
+	Dream Spirit	梦境之灵	
+	Leather Gloves	皮手套	
+	Heavy Gloves	重手套	
+	Chain Gloves	链甲手套	
+	Light Gauntlets	轻护手	
+	Gauntlets	护手	
+	Demonhide Gloves	恶魔皮手套	
+	Sharkskin Gloves	鲨鱼皮手套	
+	Heavy Bracers	铁皮手套	
+	Battle Gauntlets	战斗护手	
+	War Gauntlets	地狱之口	
+	Bramble Mitts	防刺手套	
+	Vampirebone Gloves	吸血鬼骨手套	
+	Vambraces	护臂手甲	
+	Crusader Gauntlets	圣教军护手	
+	Ogre Gauntlets	食人魔护手	
+	Boots	短靴	
+	Heavy Boots	重靴	
+	Chain Boots	锁链靴	
+	Light Plated Boots	轻板甲靴	
+	Greaves	护胫靴	
+	Demonhide Boots	恶魔皮靴	
+	Sharkskin Boots	鲨鱼皮靴	
+	Mesh Boots	网纹靴	
+	Battle Boots	战靴	
+	War Boots	战争靴	
+	Wyrmhide Boots	飞龙皮靴	
+	Scarabshell Boots	圣甲虫壳靴	
+	BoneWeave Boots	骸骨链靴	
+	Mirrored Boots	镜化靴	
+	Myrmidon Greaves	侍从护胫	
+	Sash	腰带	
+	Light Belt	轻腰带	
+	Belt	腰带	
+	Heavy Belt	重腰带	
+	Plated Belt	板甲腰带	
+	Demonhide Sash	恶魔皮带	
+	Sharkskin Belt	鲨鱼皮带	
+	Mesh Belt	网纹腰带	
+	Battle Belt	战斗腰带	
+	War Belt	战争腰带	
+	Spiderweb Sash	蛛网饰带	
+	Vampirefang Belt	吸血鬼牙腰带	
+	Mithril Coil	秘银腰带	
+	Troll Belt	巨魔腰带	
+	Colossus Girdle	巨型护腰	
+	Quilted Armor	内衬甲	
+	Leather Armor	皮甲	
+	Hard Leather Armor	硬皮甲	
+	Studded Leather	钉皮甲	
+	Ring Mail	环甲	
+	Scale Mail	鱼鳞甲	
+	Chain Mail	锁链甲	
+	Breast Plate	胸片甲	
+	Splint Mail	板条甲	
+	Plate Mail	板链甲	
+	Field Mail	全身板甲	
+	Gothic Plate	哥特甲	
+	Full Plate Mail	全身板链甲	
+	Ancient Armor	古代甲	
+	Light Plate	轻板甲	
+	Ghost Armor	幽灵甲	
+	Serpentskin Armor	蛇皮甲	
+	Demonhide Armor	恶魔皮甲	
+	Trellised Armor	镶片铠甲	
+	Linked Mail	锁环甲	
+	Tigulated Mail	固片锁甲	
+	Mesh Armor	札甲	
+	Cuirass	重装胸甲	
+	Russet Armor	褐锈甲	
+	Templar Coat	圣殿骑士铠	
+	Sharktooth Armor	鲨齿战甲	
+	Embossed Plate	浮雕纹甲	
+	Chaos Armor	混沌护甲	
+	Ornate Plate	花纹战甲	
+	Mage Plate	法师铠	
+	Dusk Shroud	灰幕寿衣	
+	Wyrmhide	龙皮甲	
+	Scarab Husk	圣甲虫壳	
+	Wire Fleece	羊绒皮甲	
+	Diamond Mail	钻石甲	
+	Loricated Mail	覆铁甲	
+	Boneweave	骨织甲	
+	Great Hauberk	大半身甲	
+	Balrog Skin	炎魔皮	
+	Hellforge Plate	地狱铸甲	
+	Kraken Shell	深海巨妖之壳	
+	Lacquered Plate	漆甲	
+	Shadow Plate	暗影板甲	
+	Sacred Armor	神圣铠甲	
+	Archon Plate	统治者板甲	
+	Buckler	小圆盾	
+	Small Shield	小盾	
+	Large Shield	大盾	
+	Kite Shield	鸢盾	
+	Tower Shield	塔盾	
+	Gothic Shield	哥特盾	
+	Bone Shield	骨盾	
+	Spiked Shield	尖刺盾	
+	Defender	防卫盾	
+	Round Shield	圆盾	
+	Scutum	椭圆盾	
+	Dragon Shield	龙盾	
+	Pavise	巨盾	
+	Ancient Shield	古代盾	
+	Grim Shield	恐怖大盾	
+	Barbed Shield	尖刃盾	
+	Heater	斗盾	
+	Luna	月神盾	
+	Hyperion	亥伯龙盾	
+	Monarch	统治者大盾	
+	Aegis	圣盾	
+	Ward	守护之盾	
+	Troll Nest	巨魔巢	
+	Blade Barrier	剑刃屏障	
+	Targe	小盾	
+	Rondache	轻圆盾	
+	Heraldic Shield	纹章盾	
+	Aerin Shield	艾琳盾	
+	Crown Shield	王冠盾	
+	Akaran Targe	阿卡兰小盾	
+	Akaran Rondache	阿卡兰轻圆盾	
+	Protector Shield	保卫者之盾	
+	Gilded Shield	镀金盾	
+	Royal Shield	皇家盾	
+	Sacred Targe	神圣小盾	
+	Sacred Rondache	神圣轻圆盾	
+	Kurast Shield	库拉斯特盾	
+	Zakarum Shield	萨卡兰姆盾	
+	Vortex Shield	漩涡盾	
+	Preserved Head	保存完好的头骨	
+	Zombie Head	僵尸头骨	
+	Unraveller Head	剖尸者头骨	
+	Gargoyle Head	石像鬼头骨	
+	Demon Head	恶魔头骨	
+	Mummified Trophy	木乃伊法器	
+	Fetish Trophy	鬼娃法器	
+	Sexton Trophy	司事法器	
+	Cantor Trophy	领唱者法器	
+	Hierophant Trophy	圣师法器	
+	Minion Skull	爪牙颅骨	
+	Hellpawn Skull	地狱魔颅骨	
+	Overseer Skull	督军颅骨	
+	Succubus Skull	魅魔颅骨	
+	Bloodlord Skull	血王颅骨	
+	Hand Axe	手斧	
+	Axe	斧	
+	Double Axe	双刃斧	
+	Military Pick	军镐	
+	War Axe	战斧	
+	Large Axe	大斧	
+	Broad Axe	宽刃斧	
+	Battle Axe	战斗斧	
+	Great Axe	重斧	
+	Gaint Axe	巨斧	
+	Hatchet	小斧	
+	Cleaver	剁肉斧	
+	Twin Axe	双锋斧	
+	Crowbill	鸦嘴锄	
+	Naga	蛇妖斧	
+	Military Axe	军斧	
+	Bearded Axe	钩斧	
+	Tabar	塔巴战斧	
+	Gothic Axe	哥特斧	
+	Ancient Axe	古代斧	
+	Tomahawk	土著战斧	
+	Small Crescent	新月斧	
+	Ettin Axe	双头斧	
+	War Spike	战争尖斧	
+	Berserker Axe	死亡切肉斧	
+	Feral Axe	狂野利斧	
+	Silver-Edged Axe	镀银斧	
+	Decapitator	斩首斧	
+	Champion Axe	冠军斧	
+	Glorious Axe	荣耀之斧	
+	Wand	魔杖	
+	Yew Wand	紫杉魔杖	
+	Bone Wand	白骨魔杖	
+	Grim Wand	恐怖魔杖	
+	Burnt Wand	烧制魔杖	
+	Petrified Wand	石化魔杖	
+	Tomb Wand	随葬魔杖	
+	Grave Wand	陪葬魔杖	
+	Polished Wand	洗练魔杖	
+	Ghost Wand	幽灵魔杖	
+	Lich Wand	尸妖魔杖	
+	Unearthed Wand	出土魔杖	
+	Club	木棒	
+	Spiked Club	狼牙棒	
+	Mace	钉锤	
+	Morning Star	流星锤	
+	Flail	连枷	
+	War Hammer	战锤	
+	Maul	大锤	
+	Great Maul	重锤	
+	Cudgel	大棒	
+	Barbed Club	尖刺棒	
+	Flanged Mace	凸缘钉锤	
+	Jagged Star	锯齿星锤	
+	Knout	链子锤	
+	Battle Hammer	战斗锤	
+	War Club	战棒	
+	Martel De Fer	尖头锤	
+	Truncheon	戒律棒	
+	Tyrant Club	暴君棒	
+	Reinforced Mace	加固锤	
+	Devil Star	恶魔流星	
+	Scourge	鞭锤	
+	Legendary Mallet	碎石者	
+	Ogre Maul	食人魔锤	
+	Thunder Maul	雷锤	
+	Scepter	权杖	
+	Grand Scepter	大权杖	
+	War Scepter	战争权杖	
+	Rune Scepter	符文权杖	
+	Holy Water Sprinkler	圣水礼杖	
+	Divine Scepter	神圣权杖	
+	Mighty Scepter	强威权杖	
+	Seraph Rod	炽天使杖	
+	Caduceus	使者杖	
+	Short Sword	短剑	
+	Scimitar	弯刀	
+	Sabre	军刀	
+	Falchion	弯刃剑	
+	Crystal Sword	水晶剑	
+	Broad Sword	阔剑	
+	Long Sword	长剑	
+	War Sword	战争剑	
+	Tow Handed Sword	双手剑	
+	Claymore	双手大剑	
+	Giant Sword	巨剑	
+	Bastard Sword	手半剑	
+	Flamberge	焰刃剑	
+	Great Sword	重剑	
+	Dagger	匕首	
+	Dirk	长匕首	
+	Kris	波刃剑	
+	Blade	短刃	
+	Gladius	角斗短剑	
+	Cutlass	短弯刀	
+	Shamshir	沙漠弯刀	
+	Tulwar	塔瓦弯刀	
+	Dimensional Blade	次元之刃	
+	Battle Sword	战斗剑	
+	Rune Sword	符文剑	
+	Ancient Sword	古代剑	
+	Espandon	西铁大剑	
+	Dacian Falx	达契亚镰剑	
+	Tusk Sword	獠牙剑	
+	Gothic Sword	哥特剑	
+	Zweihander	双手重剑	
+	Executioner Sword	行刑剑	
+	Poignard	锐匕	
+	Rondel	袖匕	
+	Cinquedeas	五指短剑	
+	Stiletto	风暴匕刺	
+	Falcata	猎鹰剑	
+	Ataghan	叶根刀	
+	Elegant Blade	精致剑	
+	Hydra Edge	九头蛇刃	
+	Phase Blade	相位之刃	
+	Conquest Sword	征服剑	
+	Cryptic Sword	秘文剑	
+	Mythical Sword	神话剑	
+	Legend Sword	传说剑	
+	Highland Blade	高地剑	
+	Balrog Blade	炎魔剑	
+	Champion Sword	冠军剑	
+	Colossus Sword	巨神剑	
+	Colossus Blade	巨神刃	
+	Bone Knife	骨刀	
+	Mithril Point	秘银刺	
+	Fanged Knife	牙刃刀	
+	Legend Spike	传说匕刺	
+	Throwing Knife	投掷小刀	
+	Throwing Axe	投掷斧	
+	Balanced Knife	平衡飞刀	
+	Balanced Axe	平衡飞斧	
+	Battle Dart	战斗镖	
+	Francisca	法兰飞斧	
+	War Dart	战镖	
+	Hurlbat	飞蝠斧	
+	Flying Knife	飞刀	
+	Flying Axe	飞斧	
+	Winged Knife	翼刀	
+	Winged Axe	翼斧	
+	Javelin	标枪	
+	Pilum	长标枪	
+	Short Spear	短矛	
+	Glaive	梭镖	
+	Throwing Spear	投枪	
+	War Javelin	战争标枪	
+	Great Pilum	重标枪	
+	Simbilan	重梭镖	
+	Spiculum	斧刃戟枪	
+	Harpoon	鱼叉	
+	Hyperion Javelin	亥伯龙标枪	
+	Stygian Pilum	地狱长标枪	
+	Balrog Spear	炎魔矛	
+	Ghost Glaive	幽灵梭戟	
+	Winged Harpoon	双股叉	
+	Spear	矛	
+	Trident	三叉戟	
+	Brandistock	羽剑杖	
+	Spetum	镋钯	
+	Pike	尖枪	
+	Bardiche	大砍刀	
+	Voulge	斧戟	
+	Scythe	巨镰	
+	Poleaxe	长柄斧	
+	Halberd	斧枪	
+	War Scythe	战争镰刀	
+	War Spear	战矛	
+	Fuscina	叉戟枪	
+	War Fork	战叉	
+	Yari	长枪	
+	Lance	骑枪	
+	Lochaber Axe	罗佳伯长斧	
+	Bill	钩镰枪	
+	Battle Scythe	战斗镰刀	
+	Partizan	双刃矛戟	
+	Bec-de-Corbin	鸦喙锤戟	
+	Grim Scythe	恐怖镰刀	
+	Hyperion Spear	亥伯龙矛	
+	Stygain Pike	冥河之枪	
+	Mancatcher	捕人叉	
+	Ghost Spear	幽灵矛	
+	War Pike	战争长枪	
+	Ogre Axe	食人魔斧	
+	Colossus Voulge	巨神戟	
+	Thresher	砍斧	
+	Cryptic Axe	秘文斧	
+	Great Poleaxe	重长柄斧	
+	Giant Thresher	巨型砍斧	
+	Short Staff	短杖	
+	Long Staff	长杖	
+	Ganrled Staff	多节杖	
+	Battle Staff	战斗杖	
+	War Staff	战杖	
+	Jo Staff	杖棍	
+	Quarter Staff	六尺棍	
+	Cedar Staff	雪松杖	
+	Gothic Staff	哥特杖	
+	Rune Staff	符文杖	
+	Walking Stick	手杖	
+	Stalagmite	石笋杖	
+	Elder Staff	接骨木杖	
+	Shillelagh	橡木棍	
+	Archon Staff	统治者之杖	
+	Short Bow	短弓	
+	Hunter's Bow	猎弓	
+	Long Bow	长弓	
+	Composite Bow	复合弓	
+	Short Battle Bow	短战弓	
+	Long Battle Bow	长战弓	
+	Short War Bow	短战争弓	
+	Long War Bow	长战争弓	
+	Light Crossbow	轻弩	
+	Crossbow	弩	
+	Heavy Crossbow	重弩	
+	Repeating Crossbow	连击弩	
+	Edge Bow	刃弓	
+	Razor Bow	刀锋弓	
+	Cedar Bow	雪松弓	
+	Double Bow	双臂弓	
+	Short Siege Bow	小型攻城弓	
+	Large Siege Bow	大型攻城弓	
+	Rune Bow	符文弓	
+	Gothic Bow	哥特弓	
+	Arbalest	巨弩	
+	Siege Crossbow	攻城弩	
+	Ballista	弩炮	
+	Chu-ko-Nu	巧工弩	
+	Spider Bow	蜘蛛弓	
+	Blade Bow	利刃弓	
+	Shadow Bow	暗影弓	
+	Great Bow	重弓	
+	Diamond Bow	钻石弓	
+	Crusader Bow	十字军弓	
+	Ward Bow	防护弓	
+	Hydra Bow	九头蛇弓	
+	Pellet Bow	弹丸弓	
+	Gorgon Crossbow	蛇发女妖弩	
+	Colossus Crossbow	巨神弩	
+	Demon Crossbow	恶魔弩	
+	Rancid Gas Potion	恶臭毒气药水	
+	Oil Potion	火油药水	
+	Choking Gas Potion	窒息毒气药水	
+	Exploding Potion	爆炸药水	
+	Strangling Gas Potion	呛息毒气药水	
+	Fulminating Potion	爆燃药水	
+	Decoy Gidbinn	吉得宾	
+	The Gidbinn	吉德宾	
+	Wirt's Leg	维特的假腿	
+	Horadric Malus	赫拉迪姆之锤	
+	Hell Forge Hammer	地狱熔炉之锤	
+	Horadric Staff	赫拉迪姆法杖	
+	Staff Of Kings	列王之杖	
+	Khalim's Flail	卡林姆的连枷	
+	Khalim's Will	卡林姆的意志	
+	Katar	拳剑	
+	Wrist Blade	腕刃	
+	Hatchet Hands	斧刃拳套	
+	Cestus	缠刃拳套	
+	Claws	手爪刀	
+	Blade Talons	刃爪	
+	Scissors Katar	剪咬拳剑	
+	Quhab	拳刃	
+	Wrist Spike	腕刺	
+	Fascia	刀刃拳套	
+	Hand Scythe	手镰	
+	Greater Claws	大型手爪刀	
+	Greater Talons	大型刃爪	
+	Scissors Quhab	剪咬拳刃	
+	Suwayyah	手推剑	
+	Wrist Sword	腕剑	
+	War Fist	战争拳套	
+	Battle Cestus	战斗缠刃拳套	
+	Feral Claws	狂野钩爪	
+	Runic Talons	符文刃爪	
+	Scissors Suwayyah	剪咬手推剑	
+	Eagle Orb	鹰眼法珠	鷹之寶珠
+	Sacred Globe	圣洁之球	神聖之球
+	Smoked Sphere	烟熏法球	煙之水晶球
+	Clasped Orb	握扣法珠	扣之寶珠
+	Jared's Stone	杰瑞德之石	傑瑞德之石
+	Glowing Orb	闪光宝珠	光之寶珠
+	Crystalline Globe	水晶之球	水晶之球
+	Cloudy Sphere	云雾法球	雲之水晶球
+	Sparkling Ball	闪光之球	閃耀之球
+	Swirling Crystal	漩涡水晶	漩渦水晶
+	Heavenly Stone	天界石	天堂之石
+	Eldritch Orb	怪异法珠	秘法寶珠
+	Demon Heart	恶魔之心	惡魔之心
+	Vortex Orb	旋云宝珠	漩渦寶珠
+	Dimensional Shard	次元碎片	次元碎塊
+	Old Book	古书	古書
+	Tome	魔典	魔典
+	Codex	典籍	典籍
+	Compendium	纲要	綱要
+	Grimoire	魔咒书	魔咒書
+	Burnt Text	烧焦文册	燒焦文冊
+	Dark Tome	黑暗魔典	黑暗魔典
+	Dark Codex	黑暗典籍	黑暗典籍
+	Possessed Compendium	附身纲要	附身綱要
+	Possessed Grimoire	附身魔咒书	附身魔咒書
+	Forgotten Volume	遗忘卷册	遺忘卷冊
+	Occult Tome	玄奥魔典	玄奧魔典
+	Occult Codex	玄奥典籍	玄奧典籍
+	Blasphemous Compendium	亵渎纲要	褻瀆綱要
+	Blasphemous Grimoire	亵渎魔咒书	褻瀆魔咒書
+	Old Book	古书	古書
+	Tome	魔典	魔典
+	Codex	典籍	典籍
+	Compendium	纲要	綱要
+	Grimoire	魔咒书	魔咒書
+	Burnt Text	烧焦文册	燒焦文冊
+	Dark Tome	黑暗魔典	黑暗魔典
+	Dark Codex	黑暗典籍	黑暗典籍
+	Possessed Compendium	附身纲要	附身綱要
+	Possessed Grimoire	附身魔咒书	附身魔咒書
+	Forgotten Volume	遗忘卷册	遺忘卷冊
+	Occult Tome	玄奥魔典	玄奧魔典
+	Occult Codex	玄奥典籍	玄奧典籍
+	Blasphemous Compendium	亵渎纲要	褻瀆綱要
+	Blasphemous Grimoire	亵渎魔咒书	褻瀆魔咒書
+	Hooked Claw	钩爪	鉤爪
+	Slash Claw	劈爪	劈爪
+	Viper Claw	蝮蛇爪	蝮蛇爪
+	Grim Claw	凶爪	兇爪
+	Demon Claw	恶魔爪	惡魔爪
+	Spirit Claw	灵爪	靈爪
+	Twin Shadow	双影爪	雙影爪
+	统御者铠甲	统御者铠甲	統御者鎧甲
+	RotW Consumable 1	毁灭之塔消耗品 1	
+	RotW Consumable 2	毁灭之塔消耗品 2	
+	RotW Consumable 3	毁灭之塔消耗品 3	
+	RotW Consumable 4	毁灭之塔消耗品 4	
+	RotW Consumable 5	毁灭之塔消耗品 5	
+	RotW Unique 1	毁灭之塔暗金 1	
+	RotW Unique 2	毁灭之塔暗金 2	
+	RotW Unique 3	毁灭之塔暗金 3	
+	RotW Unique 4	毁灭之塔暗金 4	
+	RotW Unique 5	毁灭之塔暗金 5	
+	RotW Material 1	毁灭之塔材料 1	
+	RotW Material 2	毁灭之塔材料 2	
+	RotW Material 3	毁灭之塔材料 3	
+	RotW Material 4	毁灭之塔材料 4	
+	RotW Material 5	毁灭之塔材料 5	
+	RotW Material 6	毁灭之塔材料 6	
+	RotW Jewel	毁灭之塔珠宝	
+	RotW Charm	毁灭之塔护身符	
+	Matriarchal Javelin	女族长标枪	
+	Grand Matron Bow	仕女长之弓	
+	Matriarchal Bow	女族长弓	
+	Ceremonial Javelin	仪式标枪	
+	Ceremonial Pike	仪式长枪	
+	Ceremonial Spear	仪式矛	
+	Ceremonial Bow	仪式弓	
+	Ashwood Bow	白蜡木弓	
+	Maiden Javelin	处子标枪	
+	Maiden Pike	处子长枪	
+	Maiden Spear	处子长矛	
+	Reflex Bow	双曲弓	
+	Stag Bow	猎鹿弓	
+	RotW Javelin 1	毁灭之塔标枪 1	
 *=======================以下是属性名称(Property Name)			
 	%+d Strength	%+d 力量	%+d 力量
 	%+d Energy	%+d 精力	%+d 精力

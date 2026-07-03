@@ -436,6 +436,9 @@
     <Image Include="Pictcures\盾牌\Nec专用\05 Demon Head.bmp">
       <Filter>资源文件\Pictures</Filter>
     </Image>
+    <Image Include="Pictcures\盾牌\Wlk专用\01 Tome.bmp">
+      <Filter>资源文件\Pictures</Filter>
+    </Image>
     <Image Include="Pictcures\武器\棒锤\05 Flail.bmp">
       <Filter>资源文件\Pictures</Filter>
     </Image>

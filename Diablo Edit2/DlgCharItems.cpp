@@ -8,6 +8,7 @@
 #include "DlgFoundry.h"
 #include "DlgNewItem.h"
 #include "D2S_Struct.h"
+#include "D2Version.h"
 
 #include <functional>
 
@@ -123,6 +124,58 @@ static BOOL IsGrid(EPosition pos) { return pos < GRID_COUNT; }
 
 static BOOL IsGolem(EPosition pos) { return GOLEM == pos; }
 
+static LPCTSTR PositionLabel(EPosition pos) {
+	switch (pos) {
+	case STASH: return _T("仓库(6×8)");
+	case STASH_D2R: return _T("仓库");
+	case INVENTORY: return _T("背包");
+	case CUBE: return _T("方块");
+	case IN_BELT: return _T("腰带");
+	case IN_SOCKET: return _T("镶嵌孔");
+	case HEAD: return _T("头盔");
+	case NECK: return _T("项链");
+	case BODY: return _T("铠甲");
+	case RIGHT_HAND: return _T("主手");
+	case LEFT_HAND: return _T("副手");
+	case RIGHT_RING: return _T("右戒指");
+	case LEFT_RING: return _T("左戒指");
+	case BELT: return _T("腰带(装备)");
+	case FOOT: return _T("鞋子");
+	case GLOVE: return _T("手套");
+	case CORPSE_HEAD: return _T("尸体·头盔");
+	case CORPSE_NECK: return _T("尸体·项链");
+	case CORPSE_BODY: return _T("尸体·铠甲");
+	case CORPSE_RIGHT_HAND: return _T("尸体·主手");
+	case CORPSE_LEFT_HAND: return _T("尸体·副手");
+	case CORPSE_RIGHT_RING: return _T("尸体·右戒");
+	case CORPSE_LEFT_RING: return _T("尸体·左戒");
+	case CORPSE_BELT: return _T("尸体·腰带");
+	case CORPSE_FOOT: return _T("尸体·鞋子");
+	case CORPSE_GLOVE: return _T("尸体·手套");
+	case MERCENARY_HEAD: return _T("佣兵·头盔");
+	case MERCENARY_BODY: return _T("佣兵·铠甲");
+	case MERCENARY_RIGHT_HAND: return _T("佣兵·主手");
+	case MERCENARY_LEFT_HAND: return _T("佣兵·副手");
+	case GOLEM: return _T("石魔");
+	default: return _T("");
+	}
+}
+
+// RotW v105: warlock grimoires (wa*/wx*, Equip=4) may use iStoredIn=3 with iColumn encoding body slot.
+static void NormalizeRotWGrimoireLocation(const CD2Item& item, int& loc, int& bodyPos, int& store) {
+	if (!IsVersion105AndAbove(item.dwVersion) || item.iStoredIn != 3 || item.iLocation != 0)
+		return;
+	if (item.MetaData().Equip != 4)
+		return;
+	loc = 1;
+	// RotW v105 storedIn=3: iColumn encodes body slot (col 12 = right hand, 13 = left hand, 14 = right II, 15 = left II).
+	if (item.iColumn >= 11)
+		bodyPos = item.iColumn - 3;
+	else
+		bodyPos = item.iColumn;
+	store = 0;
+}
+
 //每个位置(EPosition)在UI的起始坐标(像素),列数,行数
 //left,top,col,row,equip
 int POSITION_INFO[POSITION_END][5] = { // Top-Left position adjusted by CalculateScale at runtime to adjust for DPI
@@ -229,7 +282,18 @@ static tuple<EPosition, int, int> ItemToPosition(int iLocation, int iPosition, i
 	int pos = -1, x = 0, y = 0;	//物品的位置(EPosition)和坐标
 	switch (iLocation) {
 		case 0:		//grid
-			pos = (iStoredIn == 1 ? INVENTORY : (iStoredIn == 4 ? CUBE : (iStoredIn == 5 ? (isD2R ? STASH_D2R : STASH) : -1)));
+			if (iStoredIn == 1)
+				pos = INVENTORY;
+			else if (iStoredIn == 2)
+				pos = IN_BELT;
+			else if (iStoredIn == 4)
+				pos = CUBE;
+			else if (iStoredIn == 5)
+				pos = (isD2R ? STASH_D2R : STASH);
+			else if (iStoredIn == 3 || iStoredIn == 6)	// RotW v105: shared/personal stash pages
+				pos = (isD2R ? STASH_D2R : STASH);
+			else
+				pos = -1;
 			x = iColumn;
 			y = iRow;
 			break;
@@ -337,13 +401,15 @@ int CItemView::GemCount() const {
 }
 
 const CD2Item & CItemView::UpdateItem(std::vector<CItemView> & vItemViews) {
-	//update position
-	const auto t = PositionToItem(iPosition, iGridX, iGridY);
-	Item.iLocation = get<0>(t);
-	Item.iPosition = get<1>(t);
-	Item.iColumn = get<2>(t);
-	Item.iRow = get<3>(t);
-	Item.iStoredIn = get<4>(t);
+	// Items in recycle (unknown/unmapped storage) keep loaded coordinates for lossless round-trip.
+	if (!::IsInRecycle(iPosition)) {
+		const auto t = PositionToItem(iPosition, iGridX, iGridY);
+		Item.iLocation = get<0>(t);
+		Item.iPosition = get<1>(t);
+		Item.iColumn = get<2>(t);
+		Item.iRow = get<3>(t);
+		Item.iStoredIn = get<4>(t);
+	}
 	//update gems
 	Item.aGemItems.clear();
 	int gems = 0;
@@ -536,14 +602,15 @@ void CDlgCharItems::UpdateUI(const CD2S_Struct & character) {
 	m_dwWeaponSet = character.dwWeaponSet;
 	m_bSecondHand = m_dwWeaponSet != 0;
 	//Character items
-	for (auto & item : character.ItemList.vItems) 
-		AddItemInGrid(item, 0);
+	for (auto & item : character.ItemList.vItems)
+		AddItemInGrid(item, 0, TRUE);
+	AutoShowWeaponHandWithItems();
 	//Corpse items
 	if (character.HasCorpse()) {
 		if (!m_bHasCorpse)
 			OnChangeCorpse();
 		for (auto & item : character.stCorpse.pCorpseData->stItems.vItems)
-			AddItemInGrid(item, 1);
+			AddItemInGrid(item, 1, TRUE);
 	}
 	//Mercenary
 	if (character.HasMercenary()) {
@@ -565,12 +632,12 @@ void CDlgCharItems::UpdateUI(const CD2S_Struct & character) {
 		m_chMercDead.SetCheck(character.bMercDead);
 		if (character.stMercenary.stItems.exist()) {
 			for (auto & item : character.stMercenary.stItems->vItems)
-				AddItemInGrid(item, 2);
+				AddItemInGrid(item, 2, TRUE);
 		}
 	}
 	//Golem
 	if (character.stGolem.pItem.exist())
-		AddItemInGrid(*character.stGolem.pItem, 3);
+		AddItemInGrid(*character.stGolem.pItem, 3, TRUE);
 	UpdateData(FALSE);
 	Invalidate();
 }
@@ -627,9 +694,11 @@ BOOL CDlgCharItems::GatherData(CD2S_Struct & character) {
 	CItemList normal, corpse, merc;
 	MayExist<CD2Item> golem;
 	for (auto & view : m_vItemViews) {
-		if (IsInRecycle(view.iPosition) || IsInSocket(view.iPosition))
+		if (IsInSocket(view.iPosition))
 			continue;
-		auto & item = view.UpdateItem(m_vItemViews);
+		const CD2Item & item = IsInRecycle(view.iPosition)
+			? view.Item
+			: view.UpdateItem(m_vItemViews);
 		if (::IsCorpse(view.iPosition)) {	// corpse items
 			corpse.vItems.push_back(item);
 		} else if (::IsMercenary(view.iPosition)) {	//mercenary items
@@ -674,9 +743,29 @@ BOOL CDlgCharItems::GatherData(CD2S_Struct & character) {
 	return TRUE;
 }
 
-void CDlgCharItems::AddItemInGrid(const CD2Item & item, int body) {
+void CDlgCharItems::AutoShowWeaponHandWithItems() {
+	if (!m_bHasCharacter)
+		return;
+	const BOOL showAlt = IsAlternativeWeapon();
+	const int visible = showAlt ? 1 : 0;
+	const int hidden = showAlt ? 0 : 1;
+	if (m_vGridView[RIGHT_HAND].ItemIndex(visible, 0) < 0
+			&& m_vGridView[RIGHT_HAND].ItemIndex(hidden, 0) >= 0)
+		m_bSecondHand = !m_bSecondHand;
+	else if (m_vGridView[LEFT_HAND].ItemIndex(visible, 0) < 0
+			&& m_vGridView[LEFT_HAND].ItemIndex(hidden, 0) >= 0)
+		m_bSecondHand = !m_bSecondHand;
+}
+
+void CDlgCharItems::AddItemInGrid(const CD2Item & item, int body, BOOL bFromSaveLoad) {
+	if (item.bPhantomEar)
+		return;
 	EEquip equip = ItemToEquip(item);
-	auto t = ItemToPosition(item.iLocation, item.iPosition, item.iColumn, item.iRow, item.iStoredIn, body, m_bIsD2R);
+	int loc = item.iLocation;
+	int bodyPos = item.iPosition;
+	int store = item.iStoredIn;
+	NormalizeRotWGrimoireLocation(item, loc, bodyPos, store);
+	auto t = ItemToPosition(loc, bodyPos, item.iColumn, item.iRow, store, body, m_bIsD2R);
 	EPosition pos = get<0>(t);
 	const int x = get<1>(t), y = get<2>(t);
 	const int index = m_vItemViews.size();
@@ -809,6 +898,81 @@ void CDlgCharItems::DrawGrids(CPaintDC & dc)
 			::DrawGrid(dc, g.Rect);
 	}
 	dc.SelectObject(pOld);
+}
+
+void CDlgCharItems::DrawRegionLabels(CPaintDC & dc)
+{
+	CFont font;
+	font.CreatePointFont(80, _T("宋体"));
+	CFont* pOldFont = dc.SelectObject(&font);
+	const int oldBkMode = dc.SetBkMode(OPAQUE);
+	const COLORREF oldBk = dc.SetBkColor(RGB(255, 255, 200));
+	const COLORREF oldText = dc.SetTextColor(RGB(0, 90, 0));
+
+	for (size_t i = 0; i < m_vGridView.size(); ++i) {
+		const auto& g = m_vGridView[i];
+		if (!g.Visible() || !g.Enable())
+			continue;
+		LPCTSTR label = PositionLabel(EPosition(i));
+		if (!label[0])
+			continue;
+		CRect labelRect(g.Rect.left, g.Rect.top, g.Rect.right, g.Rect.top + 14);
+		dc.DrawText(label, labelRect, DT_LEFT | DT_TOP | DT_SINGLELINE | DT_NOPREFIX | DT_END_ELLIPSIS);
+	}
+
+	if (::IsWindow(m_lstRecycle.GetSafeHwnd())) {
+		CRect rc;
+		m_lstRecycle.GetWindowRect(&rc);
+		ScreenToClient(&rc);
+		CRect labelRect(rc.left, rc.top, rc.right, rc.top + 14);
+		dc.DrawText(_T("回收站"), labelRect, DT_LEFT | DT_TOP | DT_SINGLELINE | DT_NOPREFIX);
+	}
+
+	dc.SetTextColor(oldText);
+	dc.SetBkColor(oldBk);
+	dc.SetBkMode(oldBkMode);
+	dc.SelectObject(pOldFont);
+}
+
+void CDlgCharItems::DrawStashGridCoords(CPaintDC & dc)
+{
+	const EPosition stashPos = m_bIsD2R ? STASH_D2R : STASH;
+	if (stashPos >= m_vGridView.size() || !m_vGridView[stashPos].Visible())
+		return;
+	const auto& g = m_vGridView[stashPos];
+	const int gridCols = PositionToCol(stashPos);
+	const int gridRows = PositionToRow(stashPos);
+	CFont font;
+	font.CreatePointFont(60, _T("Arial"));
+	CFont* pOldFont = dc.SelectObject(&font);
+	const int oldBkMode = dc.SetBkMode(OPAQUE);
+	const COLORREF oldBk = dc.SetBkColor(RGB(255, 255, 200));
+	const COLORREF oldText = dc.SetTextColor(RGB(80, 80, 80));
+	CString text;
+
+	for (int x = 0; x < gridCols; ++x) {
+		text.Format(_T("%d"), x + 1);
+		CRect labelRect(
+			g.Rect.left + x * GRID_WIDTH_SCALED,
+			g.Rect.top - 12,
+			g.Rect.left + (x + 1) * GRID_WIDTH_SCALED,
+			g.Rect.top);
+		dc.DrawText(text, labelRect, DT_CENTER | DT_VCENTER | DT_SINGLELINE | DT_NOPREFIX);
+	}
+	for (int y = 0; y < gridRows; ++y) {
+		text.Format(_T("%d"), y + 1);
+		CRect labelRect(
+			g.Rect.left - 14,
+			g.Rect.top + y * GRID_WIDTH_SCALED,
+			g.Rect.left,
+			g.Rect.top + (y + 1) * GRID_WIDTH_SCALED);
+		dc.DrawText(text, labelRect, DT_CENTER | DT_VCENTER | DT_SINGLELINE | DT_NOPREFIX);
+	}
+
+	dc.SetTextColor(oldText);
+	dc.SetBkColor(oldBk);
+	dc.SetBkMode(oldBkMode);
+	dc.SelectObject(pOldFont);
 }
 
 void CDlgCharItems::DrawItemXY(CPaintDC & dc, CPoint pos, const CItemView & view) const
@@ -1009,7 +1173,9 @@ void CDlgCharItems::OnMenuSelect(UINT nItemID, UINT nFlags, HMENU hSysMenu) {
 void CDlgCharItems::OnPaint()
 {
     CPaintDC dc(this);
+    DrawStashGridCoords(dc);
     DrawGrids(dc);
+    DrawRegionLabels(dc);
     DrawAllItemsInGrid(dc);	//画网格里的物品
 }
 
@@ -1361,9 +1527,11 @@ void CDlgCharItems::OnItemImport() {
 	if (open.DoModal() == IDOK) {
 		CD2Item item;
 		if (item.ReadFile(CFile(open.GetPathName(), CFile::modeRead))) {
+			item.EnsureUniqueIdentity();
 			item.iLocation = 4;	//设置物品被鼠标拿起
 			AddItemInGrid(item, 0);
-		}
+		} else
+			AfxMessageBox(::theApp.MsgBoxInfo(18), MB_ICONERROR);
 	}
 }
 
@@ -1385,6 +1553,7 @@ void CDlgCharItems::OnItemCopy() {
 void CDlgCharItems::OnItemPaste() {
 	ASSERT(0 <= m_iCopiedItemIndex && m_iCopiedItemIndex < int(m_vItemViews.size()));
 	CD2Item item(m_vItemViews[m_iCopiedItemIndex].Item);
+	item.EnsureUniqueIdentity();
 	item.iLocation = 4;	//设置物品被鼠标拿起
 	AddItemInGrid(item, 0);
 }

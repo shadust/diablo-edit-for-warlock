@@ -186,6 +186,12 @@
       <Command>cd /d "$(ProjectDir)..\Generate Data" &amp; if exist "$(Platform)\$(Configuration)\Generate Data.exe" ("$(Platform)\$(Configuration)\Generate Data.exe") else ("$(SolutionDir)$(Platform)\$(Configuration)\Generate Data.exe")</Command>
       <Message>Regenerating itemdata.dat, property.dat, language.dat</Message>
     </PreBuildEvent>
+    <PostBuildEvent>
+      <Command>copy /Y "$(ProjectDir)language.dat" "$(OutDir)language.dat"
+copy /Y "$(ProjectDir)itemdata.dat" "$(OutDir)itemdata.dat"
+copy /Y "$(ProjectDir)property.dat" "$(OutDir)property.dat"</Command>
+      <Message>Copying data files to output directory</Message>
+    </PostBuildEvent>
     <ResourceCompile>
       <Culture>0x0804</Culture>
       <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -554,6 +560,7 @@
     <Image Include="Pictcures\盾牌\Nec专用\03 Unraveller Head.bmp" />
     <Image Include="Pictcures\盾牌\Nec专用\04 Gargoyle Head.bmp" />
     <Image Include="Pictcures\盾牌\Nec专用\05 Demon Head.bmp" />
+    <Image Include="Pictcures\盾牌\Wlk专用\01 Tome.bmp" />
     <Image Include="Pictcures\盾牌\Pal专用\10 Targe.bmp" />
     <Image Include="Pictcures\盾牌\Pal专用\11 Rondache.bmp" />
     <Image Include="Pictcures\盾牌\Pal专用\12 Heraldic Shield.bmp" />

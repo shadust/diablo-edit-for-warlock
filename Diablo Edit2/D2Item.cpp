@@ -50,6 +50,19 @@ BOOL CheckCharName(const CString& name) {
 	//return FALSE;
 }
 
+static BOOL IsPlausibleEarName(const CString& name) {
+	if (name.GetLength() < 2)
+		return FALSE;
+	for (int i = 0; i < name.GetLength(); ++i) {
+		const TCHAR c = name[i];
+		if (c < 32 || c == 127)
+			return FALSE;
+		if (!iswalnum(c) && c != L'_' && c != L'-')
+			return FALSE;
+	}
+	return TRUE;
+}
+
 CString DecodeCharName(const BYTE* name) {
 	ASSERT(name);
 	int len = MultiByteToWideChar(CP_UTF8, 0, (LPCCH)name, -1, NULL, 0);
@@ -352,12 +365,17 @@ void CExtItemInfo::ReadData(CInBitsStream& bs, DWORD version, BOOL bIsCharm, BOO
 	if (bRuneWord)
 		bs >> bits(wRune, 16);
 	if (bPersonalized) {
-		int b = IsPtr24AndAbove(version) ? 8 : 7;
-		for (auto& c : sPersonName.ensure()) {
-			bs >> bits(c, b);
-			if (!bs.Good() || !c)
-				break;
-		}
+		// v105 RotW: header bPersonalized may be set with bRuneWord on non-magic items; next 16 bits are not a name string.
+		const BOOL bPersonalizedStr = !(IsVersion105AndAbove(version) && bRuneWord && iQuality != 4);
+		if (bPersonalizedStr) {
+			int b = IsPtr24AndAbove(version) ? 8 : 7;
+			for (auto& c : sPersonName.ensure()) {
+				bs >> bits(c, b);
+				if (!bs.Good() || !c)
+					break;
+			}
+		} else
+			bs >> bits(wPersonalizedPad.ensure(), 16);
 	}
 	if (bHasMonsterID)
 		bs >> bits(wMonsterID, 10);
@@ -408,12 +426,16 @@ void CExtItemInfo::WriteData(COutBitsStream& bs, DWORD version, BOOL bIsCharm, B
 	if (bRuneWord)	//runeword
 		bs << bits(wRune, 16);
 	if (bPersonalized) {
-		int b = IsPtr24AndAbove(version) ? 8 : 7;
-		for (auto c : sPersonName) {
-			bs << bits(c, b);
-			if (!bs.Good() || !c)
-				break;
-		}
+		const BOOL bPersonalizedStr = !(IsVersion105AndAbove(version) && bRuneWord && iQuality != 4);
+		if (bPersonalizedStr) {
+			int b = IsPtr24AndAbove(version) ? 8 : 7;
+			for (auto c : sPersonName) {
+				bs << bits(c, b);
+				if (!bs.Good() || !c)
+					break;
+			}
+		} else if (wPersonalizedPad.exist())
+			bs << bits(wPersonalizedPad, 16);
 	}
 	if (bHasMonsterID)
 		bs << bits(wMonsterID, 10);
@@ -436,7 +458,7 @@ CTypeSpecificInfo::CTypeSpecificInfo(const CItemMetaData* meta) {
 	}
 }
 
-void CTypeSpecificInfo::ReadData(CInBitsStream& bs, DWORD version, BOOL bHasDef, BOOL bHasDur, BOOL bSocketed, BOOL bIsStacked, BOOL bIsSet, BOOL bRuneWord) {
+void CTypeSpecificInfo::ReadData(CInBitsStream& bs, DWORD version, BOOL bHasDef, BOOL bHasDur, BOOL bSocketed, BOOL bIsStacked, BOOL bIsSet, BOOL bRuneWord, BOOL bV105Ya7Sockets) {
 	if (bHasDef)
 		bs >> bits(iDefence, 11);
 	if (bHasDur) {
@@ -446,7 +468,17 @@ void CTypeSpecificInfo::ReadData(CInBitsStream& bs, DWORD version, BOOL bHasDef,
 	}
 	if (bSocketed) {
 		bs >> bits(iSocket, 4);
-		if (iSocket < 1) iSocket = 1;
+		if (IsVersion105AndAbove(version) && bHasDef)
+			iSocket = iSocket >> 1;	// v105 RotW: header bSocketed stores socket count * 2
+		if (iSocket < 1)
+			iSocket = 1;
+	} else if (bV105Ya7Sockets) {
+		// RotW ya7 body armor: 7-bit lead + 4-bit socket count without header bSocketed.
+		BYTE pad7 = 0, sock = 0;
+		bs >> bits(pad7, 7) >> bits(sock, 4);
+		iV105ArmorPad7.ensure(pad7);
+		if (sock > 0)
+			iSocket.ensure() = sock;
 	}
 	if (IsVersion105AndAbove(version)) {
 		BOOL hasQuantity = FALSE;
@@ -468,7 +500,7 @@ void CTypeSpecificInfo::ReadData(CInBitsStream& bs, DWORD version, BOOL bHasDef,
 		stRuneWordPropertyList.ensure().ReadData(bs, version);
 }
 
-void CTypeSpecificInfo::WriteData(COutBitsStream& bs, DWORD version, BOOL bHasDef, BOOL bHasDur, BOOL bSocketed, BOOL bIsStacked, BOOL bIsSet, BOOL bRuneWord) const {
+void CTypeSpecificInfo::WriteData(COutBitsStream& bs, DWORD version, BOOL bHasDef, BOOL bHasDur, BOOL bSocketed, BOOL bIsStacked, BOOL bIsSet, BOOL bRuneWord, BOOL bV105Ya7Sockets) const {
 	if (bHasDef)
 		bs << bits(iDefence, 11);
 	if (bHasDur) {
@@ -476,8 +508,17 @@ void CTypeSpecificInfo::WriteData(COutBitsStream& bs, DWORD version, BOOL bHasDe
 		if (iMaxDurability)
 			bs << bits(iCurDur, 9);
 	}
-	if (bSocketed)
-		bs << bits(iSocket, 4);
+	if (bSocketed) {
+		BYTE sock = iSocket.exist() ? (BYTE)iSocket : 1;
+		if (IsVersion105AndAbove(version) && bHasDef)
+			sock = (BYTE)(sock << 1);
+		bs << bits(sock, 4);
+	} else if (bV105Ya7Sockets) {
+		const BYTE pad7 = iV105ArmorPad7.exist() ? (BYTE)iV105ArmorPad7 : 0;
+		const BYTE sock = iSocket.exist() ? (BYTE)iSocket : 0;
+		bs << bits(pad7, 7);
+		bs << bits(sock, 4);
+	}
 	if (IsVersion105AndAbove(version)) {
 		const BOOL hasQuantity = iQuantity.exist();
 		bs << hasQuantity;
@@ -500,6 +541,9 @@ void CTypeSpecificInfo::WriteData(COutBitsStream& bs, DWORD version, BOOL bHasDe
 
 pair<int, int> CTypeSpecificInfo::Sockets() const {
 	const int b = min(MAX_SOCKETS, (iSocket.exist() ? iSocket : 0));
+	// RotW v105 ya7/tbk: socket count is only in iSocket (pad7+4); ignore stray #194 from parse drift.
+	if (iV105ArmorPad11.exist())
+		return make_pair(b, 0);
 	int e = stPropertyList.ExtSockets();
 	for (auto& p : apSetProperty)
 		if (p.exist())
@@ -537,13 +581,17 @@ CItemInfo::CItemInfo(const CItemMetaData* meta) {
 }
 
 const CItemMetaData* CItemInfo::ReadData(CInBitsStream& bs, DWORD version, BOOL bSimple, BOOL bRuneWord, BOOL bPersonalized, BOOL bSocketed) {
+	bHuffmanRemapped = FALSE;
+	bRotWV105TbkArmor = FALSE;
+	memset(sHuffmanTypeName, 0, sizeof sHuffmanTypeName);
 	const BOOL isD2R = IsD2R(version);
 	for (auto& b : sTypeName)
 		if (isD2R)
 			b = g_huffmanTree.readData(bs);
 		else
 			bs >> bits(b, 8);
-	auto pItemData = ::theApp.ItemMetaData(dwTypeID);
+	const DWORD tidOnDisk = dwTypeID;
+	const CItemMetaData* pItemData = ::theApp.ItemMetaData(dwTypeID);
 	if (!pItemData) {	// unknown code: keep sTypeName, use fallback meta to finish reading
 		if (!bSimple)	// extended items need shield-like layout, not simple "elx"
 			pItemData = ::theApp.ItemMetaData(0x2038656E);	// "ne8 "
@@ -562,6 +610,13 @@ const CItemMetaData* CItemInfo::ReadData(CInBitsStream& bs, DWORD version, BOOL 
 			}
 		}
 	}
+	// D2R v105: header bSimple may be set even for extended bases (e.g. RotW wx* grimoires).
+	const BOOL bHeaderSimple = bSimple;
+	const BOOL bForceExtended = pItemData && !pItemData->Simple;
+	if (bForceExtended)
+		bSimple = FALSE;
+	else if (IsVersion105AndAbove(version) && pItemData && pItemData->Simple)
+		bSimple = TRUE;	// v105: header bSimple may be clear for simple bases (books, cube, scrolls)
 	if (!bSimple)	//物品有额外属性
 		pExtItemInfo.ensure().ReadData(bs,
 			version,
@@ -575,11 +630,21 @@ const CItemMetaData* CItemInfo::ReadData(CInBitsStream& bs, DWORD version, BOOL 
 		pGold.ensure().ReadData(bs);
 	bs >> bHasRand;
 	if (!bSimple) {
-		if (bHasRand)
+		// v105 RotW extended items may set header bSimple while bHasRand is a stray bit (not 4x32 stamps).
+		const BOOL bReadTimeStamps = bHasRand
+			&& !(IsVersion105AndAbove(version) && bHeaderSimple && bForceExtended);
+		if (bReadTimeStamps)
 			for (auto& i : pTimeStampFlag.ensure())
 				if (bs.Good())
 					bs >> bits(i, 32);
 		//Type Specific info
+		const BOOL bRuneWordProps = bRuneWord && pExtItemInfo->iQuality == 4;
+		const BOOL bV105Ya7Sockets = IsVersion105AndAbove(version) && !bSocketed && bRotWV105TbkArmor && pItemData->HasDef;
+		if (bV105Ya7Sockets) {
+			WORD pad11 = 0;
+			bs >> bits(pad11, 11);
+			pTpSpInfo.ensure().iV105ArmorPad11.ensure(pad11);
+		}
 		pTpSpInfo.ensure().ReadData(bs,
 			version,
 			pItemData->HasDef,
@@ -587,7 +652,8 @@ const CItemMetaData* CItemInfo::ReadData(CInBitsStream& bs, DWORD version, BOOL 
 			bSocketed,
 			pItemData->IsStacked,
 			pExtItemInfo->IsSet(),
-			bRuneWord);
+			bRuneWordProps,
+			bV105Ya7Sockets);
 	}
 	else if (IsVersion105AndAbove(version)) {
 		// v105 simple tail: stackables use a quantity-present bit (+9 bits when set).
@@ -615,11 +681,12 @@ const CItemMetaData* CItemInfo::ReadData(CInBitsStream& bs, DWORD version, BOOL 
 
 void CItemInfo::WriteData(COutBitsStream& bs, const CItemMetaData& itemData, DWORD version, BOOL bSimple, BOOL bRuneWord, BOOL bPersonalized, BOOL bSocketed) const {
 	const BOOL isD2R = IsD2R(version);
-	for (auto b : sTypeName)
+	const BYTE* const writeType = bHuffmanRemapped ? sHuffmanTypeName : sTypeName;
+	for (int i = 0; i < 4; ++i)
 		if (isD2R)
-			g_huffmanTree.writeData(bs, b);
+			g_huffmanTree.writeData(bs, writeType[i]);
 		else
-			bs << bits(b, 8);
+			bs << bits(writeType[i], 8);
 	if (!bSimple)	//物品有额外属性
 		pExtItemInfo->WriteData(bs,
 			version,
@@ -632,11 +699,22 @@ void CItemInfo::WriteData(COutBitsStream& bs, const CItemMetaData& itemData, DWO
 	if (IsGold())	//gld 的数量域
 		pGold->WriteData(bs);
 	bs << bHasRand;
-	if (!bSimple && bHasRand)
-		for (auto i : pTimeStampFlag)
-			if (bs.Good())
-				bs << bits(i, 32);
+	if (!bSimple) {
+		const BOOL bForceExtended = !itemData.Simple;
+		const BOOL bWriteTimeStamps = bHasRand
+			&& !(IsVersion105AndAbove(version) && bSimple && bForceExtended);
+		if (bWriteTimeStamps)
+			for (auto i : pTimeStampFlag)
+				if (bs.Good())
+					bs << bits(i, 32);
+	}
 	if (!bSimple) {	//Type Specific info
+		const BOOL bRuneWordProps = bRuneWord && pExtItemInfo->iQuality == 4;
+		const BOOL bV105Ya7Sockets = IsVersion105AndAbove(version) && !bSocketed && bRotWV105TbkArmor && itemData.HasDef;
+		if (bV105Ya7Sockets) {
+			const WORD pad11 = pTpSpInfo->iV105ArmorPad11.exist() ? (WORD)pTpSpInfo->iV105ArmorPad11 : 0;
+			bs << bits(pad11, 11);
+		}
 		pTpSpInfo->WriteData(bs,
 			version,
 			itemData.HasDef,
@@ -644,7 +722,8 @@ void CItemInfo::WriteData(COutBitsStream& bs, const CItemMetaData& itemData, DWO
 			bSocketed,
 			itemData.IsStacked,
 			pExtItemInfo->IsSet(),
-			bRuneWord);
+			bRuneWordProps,
+			bV105Ya7Sockets);
 	}
 	else if (IsVersion105AndAbove(version)) {
 		if (iSimpleQty.exist()) {
@@ -720,6 +799,11 @@ CString CD2Item::ItemName() const {
 		}
 	}
 	__Tokens name{ ::theApp.ItemName(MetaData().NameIndex) };
+	// Mis-parsed items can resolve NameIndex into property description templates (e.g. "%+d双手最大伤害").
+	if (name.size() == 1 && name.front().Find(_T("%+d")) >= 0 && pItemInfo.exist()) {
+		const BYTE* const n = pItemInfo->sTypeName;
+		return CSFormat(_T("(%c%c%c%c)"), n[0], n[1], n[2], n[3]);
+	}
 	if (!bSimple) {
 		ASSERT(pItemInfo->pExtItemInfo.exist());
 		auto& extInfo = *pItemInfo->pExtItemInfo;
@@ -756,8 +840,8 @@ CString CD2Item::ItemName() const {
 			if (extInfo.wMonsterID.exist())
 				name.push_front(::theApp.MonsterName(extInfo.wMonsterID));
 		}
-		if (extInfo.iQuality <= 3 && IsRuneWord()) {
-			const CString runewordName = ::theApp.RuneWordName(RuneWordId());
+		if (extInfo.iQuality <= 3 && bRuneWord && extInfo.wRune.exist()) {
+			const CString runewordName = ::theApp.RuneWordName(extInfo.wRune & 0xFFF);
 			name.push_front(runewordName);
 		}
 		if (bEthereal)
@@ -793,6 +877,14 @@ void CD2Item::InvalidateRawSnapshotIfMoved(BYTE loc, BYTE pos, BYTE col, BYTE ro
 		InvalidateRawSnapshot();
 }
 
+void CD2Item::EnsureUniqueIdentity() {
+	if (bEar)
+		return;
+	if (pItemInfo.exist() && pItemInfo->pExtItemInfo.exist())
+		pItemInfo->pExtItemInfo->dwGUID = g_rand.dwValue();
+	InvalidateRawSnapshot();
+}
+
 void CD2Item::ReadData(CInBitsStream& bs, DWORD version) {
 	const BOOL embeddedInD2RSave = version != 0 && IsD2R(version);
 	bUseRawSnapshot = FALSE;
@@ -811,7 +903,8 @@ void CD2Item::ReadData(CInBitsStream& bs, DWORD version) {
 		bs >> probeVersion;
 		if (!IsValidVersion(probeVersion)) {
 			bs.SeekBack(sizeof probeVersion);
-			dwVersion = version;
+			// Raw .d2i from D2R / other tools may omit JM+version; default to current D2R format.
+			dwVersion = version ? version : 0x69;
 		} else
 			dwVersion = probeVersion;
 	}
@@ -847,6 +940,7 @@ void CD2Item::ReadData(CInBitsStream& bs, DWORD version) {
 	if (bEar) {	//这是一个耳朵
 		pEar.ensure().ReadData(bs, dwVersion);
 		pItemData = ::theApp.ItemMetaData(0x20726165);	//"ear "
+		bPhantomEar = !IsPlausibleEarName(pEar->sEarName);
 	}
 	else 		//这是一个物品,但是也可能为"ear "
 		pItemData = pItemInfo.ensure().ReadData(bs, dwVersion, bSimple, bRuneWord, bPersonalized, bSocketed);
@@ -855,7 +949,9 @@ void CD2Item::ReadData(CInBitsStream& bs, DWORD version) {
 		return;
 	}
 	bs.AlignByte();
-	if (IsVersion105AndAbove(dwVersion) && !bEar && vUnknownItem.empty() && pItemInfo.exist()) {
+	// v105 trailing quantity applies to extended items only; simple items share no pad byte with the next item.
+	const BOOL bSimpleItem = bSimple && pItemData && pItemData->Simple;
+	if (IsVersion105AndAbove(dwVersion) && !bEar && !bSimpleItem && vUnknownItem.empty() && pItemInfo.exist()) {
 		BYTE pad = 0;
 		if (bs.PeekByte(pad) && pad == 0) {
 			pItemInfo->bTrailQtySection.ensure();
@@ -955,7 +1051,7 @@ BOOL CD2Item::ReadFile(CFile& file) {
 	catch (...) {
 		return FALSE;
 	}
-	return TRUE;
+	return bEar || pItemData != nullptr;
 }
 
 void CD2Item::WriteFile(CFile& file) const {
@@ -972,11 +1068,23 @@ void CItemList::ReadData(CInBitsStream& bs, DWORD version) {
 	if (wMajic != 0x4D4A)
 		throw CString(::theApp.MsgBoxInfo(17));
 	vItems.resize(nItems);
+	size_t readCount = 0;
 	for (auto& item : vItems) {
 		if (!bs.Good())
 			break;
+		// D2R v105: item bitstreams can end before the declared count; the next section
+		// starts with an embedded JM marker (often count=0). Without this guard, those
+		// bytes decode as garbage type codes such as "(bt c)".
+		if (IsVersion105AndAbove(version) && bs.IsByteAligned()) {
+			WORD nextMagic = 0;
+			if (bs.PeekWord(nextMagic) && nextMagic == 0x4D4A)
+				break;
+		}
 		item.ReadData(bs, version);
+		++readCount;
 	}
+	if (readCount < vItems.size())
+		vItems.resize(readCount);
 }
 
 void CItemList::WriteData(COutBitsStream& bs, DWORD version) const {

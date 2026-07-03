@@ -372,15 +372,28 @@ static string loadCompressedDataFile(const TCHAR * path, const char magic[4]) {
 static string loadLangCompressedData() {
 	TCHAR modulePath[MAX_PATH];
 	::GetModuleFileName(nullptr, modulePath, MAX_PATH);
-	CString exeDir = ExtractFilePath(modulePath);
+	const CString exeDir = ExtractFilePath(modulePath);
 	const CString candidates[] = {
 		exeDir + _T("language.dat"),
 		exeDir + _T("..\\..\\language.dat"),
 		exeDir + _T("..\\..\\Diablo Edit2\\language.dat"),
 		exeDir + _T("..\\Diablo Edit2\\language.dat"),
 	};
-	for (const auto & path : candidates) {
-		const auto data = loadCompressedDataFile(path, "LANG");
+	CString bestPath;
+	FILETIME bestWriteTime = {};
+	BOOL haveBest = FALSE;
+	for (const auto& path : candidates) {
+		WIN32_FILE_ATTRIBUTE_DATA fad{};
+		if (!::GetFileAttributesEx(path, GetFileExInfoStandard, &fad))
+			continue;
+		if (!haveBest || ::CompareFileTime(&fad.ftLastWriteTime, &bestWriteTime) > 0) {
+			bestWriteTime = fad.ftLastWriteTime;
+			bestPath = path;
+			haveBest = TRUE;
+		}
+	}
+	if (haveBest) {
+		const auto data = loadCompressedDataFile(bestPath, "LANG");
 		if (!data.empty())
 			return data;
 	}
@@ -517,10 +530,11 @@ BOOL CDiabloEdit2App::ReadItemRes(void) {
 			&& parse(ls, item.Damage2Max)
 			&& parse(ls, item.iPadBits)
 			&& parse(ls, item.iPad);
-		// ID
-		if (id.size() != 3)
+		// ID: classic bases use 3 letters + space; RotW may use full 4-char codes (e.g. twsh).
+		if (id.size() != 3 && id.size() != 4)
 			return FALSE;
-		id.resize(4, ' ');
+		if (id.size() == 3)
+			id.resize(4, ' ');
 		memcpy(item.sTypeName, id.c_str(), size(item.sTypeName));
 		// Pic
 		if (pic < 0)
