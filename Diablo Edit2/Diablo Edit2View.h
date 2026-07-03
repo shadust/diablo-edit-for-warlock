@@ -66,6 +66,9 @@ private:
 	static const UINT MSG_RELOAD_CURRENT = 49;
 	static const UINT MSG_LOAD_BACKUP = 50;
 	static const UINT MSG_RESTORE_BACKUP = 51;
+	static const UINT MSG_TRY_OPEN_BACKUP = 52;
+	static const UINT MSG_LOADED_BACKUP = 53;
+	static const UINT MSG_NO_VALID_BACKUP = 54;
 	static const UINT SAVE_HISTORY_MENU_LOAD = 0;
 	static const UINT SAVE_HISTORY_MENU_RESTORE = 1;
 // 自定义函数
@@ -77,7 +80,9 @@ private:
 	BOOL RestoreHistoryEntry(const CSaveHistoryEntry& entry);
 	BOOL GatherAllData(void);
     void LoadText();
+	BOOL TryLoadD2sFile(const CString& path, CString* pError = nullptr);
 	BOOL ReadD2sFile(const CString & path);
+	BOOL OpenD2sFileWithBackupFallback(const CString& path);
 	BOOL WriteD2sFile(const CString & path);
 public:
 	afx_msg void OnFileNew();

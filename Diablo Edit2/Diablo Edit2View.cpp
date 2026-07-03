@@ -264,20 +264,13 @@ void CDiabloEdit2View::OnFileOpen()
 				OnFileSave();
 		}
 		m_sPathName = open.GetPathName();
-		if (ReadD2sFile(m_sPathName)) {
-			try {
-				for (int i = 0; i < m_nTabPageCount; ++i)
-					m_dlgTabPage[i]->UpdateUI(m_Character);
-			} catch (const CString& msg) {
-				MessageBox(msg, ::theApp.MsgError(), MB_ICONERROR);
-				m_sPathName.Empty();
-				return;
-			}
+		if (OpenD2sFileWithBackupFallback(m_sPathName)) {
+			m_sPathName = SaveHistory::ResolveBaseSavePath(m_sPathName);
 			m_sTitle = m_Character.name();
 			GetDocument()->SetTitle(m_sTitle);
 			GetDocument()->SetPathName(m_sPathName);
 			RefreshHistoryList();
-		}else
+		} else
 			m_sPathName.Empty();
 	}
 }
@@ -330,13 +323,70 @@ void CDiabloEdit2View::LoadText()
 	Invalidate();
 }
 
-BOOL CDiabloEdit2View::ReadD2sFile(const CString & path) {
+BOOL CDiabloEdit2View::TryLoadD2sFile(const CString& path, CString* pError) {
 	CString error;
 	if (!m_Character.ReadFile(path, &error)) {
+		if (pError)
+			*pError = error;
+		return FALSE;
+	}
+	try {
+		for (int i = 0; i < m_nTabPageCount; ++i)
+			m_dlgTabPage[i]->UpdateUI(m_Character);
+	} catch (const CString& msg) {
+		if (pError)
+			*pError = msg;
+		return FALSE;
+	}
+	return TRUE;
+}
+
+BOOL CDiabloEdit2View::ReadD2sFile(const CString& path) {
+	CString error;
+	if (!TryLoadD2sFile(path, &error)) {
 		MessageBox(error, ::theApp.MsgError(), MB_ICONERROR);
 		return FALSE;
 	}
 	return TRUE;
+}
+
+BOOL CDiabloEdit2View::OpenD2sFileWithBackupFallback(const CString& path) {
+	CString error;
+	if (TryLoadD2sFile(path, &error))
+		return TRUE;
+
+	MessageBox(error, ::theApp.MsgError(), MB_ICONERROR);
+
+	const CString basePath = SaveHistory::ResolveBaseSavePath(path);
+	std::vector<CSaveHistoryEntry> entries;
+	SaveHistory::CollectEntries(basePath, entries);
+
+	BOOL hasBackup = FALSE;
+	for (const auto& entry : entries) {
+		if (entry.path.CompareNoCase(path) != 0) {
+			hasBackup = TRUE;
+			break;
+		}
+	}
+	if (!hasBackup)
+		return FALSE;
+
+	if (MessageBox(::theApp.MsgBoxInfo(MSG_TRY_OPEN_BACKUP), ::theApp.MsgWarning(), MB_YESNO | MB_ICONQUESTION) != IDYES)
+		return FALSE;
+
+	for (const auto& entry : entries) {
+		if (entry.path.CompareNoCase(path) == 0)
+			continue;
+		CString backupError;
+		if (TryLoadD2sFile(entry.path, &backupError)) {
+			const CString msg = CSFormat(::theApp.MsgBoxInfo(MSG_LOADED_BACKUP), (LPCTSTR)entry.label);
+			MessageBox(msg, ::theApp.MsgWarning(), MB_ICONINFORMATION);
+			return TRUE;
+		}
+	}
+
+	MessageBox(::theApp.MsgBoxInfo(MSG_NO_VALID_BACKUP), ::theApp.MsgError(), MB_ICONERROR);
+	return FALSE;
 }
 
 BOOL CDiabloEdit2View::WriteD2sFile(const CString & path) {
@@ -430,13 +480,6 @@ BOOL CDiabloEdit2View::LoadHistoryEntry(const CSaveHistoryEntry& entry)
 		return FALSE;
 	if (!ReadD2sFile(entry.path))
 		return FALSE;
-	try {
-		for (int i = 0; i < m_nTabPageCount; ++i)
-			m_dlgTabPage[i]->UpdateUI(m_Character);
-	} catch (const CString& err) {
-		MessageBox(err, ::theApp.MsgError(), MB_ICONERROR);
-		return FALSE;
-	}
 	m_sTitle = m_Character.name();
 	GetDocument()->SetTitle(m_sTitle);
 	return TRUE;
@@ -457,13 +500,6 @@ BOOL CDiabloEdit2View::RestoreHistoryEntry(const CSaveHistoryEntry& entry)
 	}
 	if (!ReadD2sFile(m_sPathName))
 		return FALSE;
-	try {
-		for (int i = 0; i < m_nTabPageCount; ++i)
-			m_dlgTabPage[i]->UpdateUI(m_Character);
-	} catch (const CString& err) {
-		MessageBox(err, ::theApp.MsgError(), MB_ICONERROR);
-		return FALSE;
-	}
 	m_sTitle = m_Character.name();
 	GetDocument()->SetTitle(m_sTitle);
 	RefreshHistoryList();

@@ -240,6 +240,9 @@
 	Reload current save file?	是否重新加载当前存档？	是否重新加載當前存檔？
 	Load backup %s?	是否加载备份 %s ？	是否加載備份 %s ？
 	Restore backup %s to current save file?\nThe file on disk will be overwritten with the backup content.	是否用备份 %s 覆盖当前存档？\n磁盘上的存档将被备份文件直接覆盖。	是否用備份 %s 覆蓋當前存檔？\n磁碟上的存檔將被備份檔案直接覆蓋。
+	The current save cannot be opened. Try opening an earlier backup?	当前存档无法打开，是否尝试打开更早的备份？	當前存檔無法打開，是否嘗試打開更早的備份？
+	Loaded backup %s.	已加载备份 %s。	已加載備份 %s。
+	No valid backup could be opened.	没有可用的备份存档。	沒有可用的備份存檔。
 *=======================Barbarian类型雇佣兵名字			
 	Varaya		
 	Khan	可汗	

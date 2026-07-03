@@ -370,6 +370,11 @@ static tuple<int, int, int, int, int> PositionToItem(EPosition pos, int x, int y
 		//other
 		case IN_MOUSE:	loc = 4; break;
 	}
+	// Equipped items store the body slot index in iColumn (iColumn == iPosition).
+	if (1 == loc) {
+		col = body;
+		row = 0;
+	}
 	return make_tuple(loc, body, col, row, store);
 }
 
@@ -404,11 +409,17 @@ const CD2Item & CItemView::UpdateItem(std::vector<CItemView> & vItemViews) {
 	// Items in recycle (unknown/unmapped storage) keep loaded coordinates for lossless round-trip.
 	if (!::IsInRecycle(iPosition)) {
 		const auto t = PositionToItem(iPosition, iGridX, iGridY);
-		Item.iLocation = get<0>(t);
-		Item.iPosition = get<1>(t);
-		Item.iColumn = get<2>(t);
-		Item.iRow = get<3>(t);
-		Item.iStoredIn = get<4>(t);
+		const BYTE loc = get<0>(t);
+		const BYTE pos = get<1>(t);
+		const BYTE col = get<2>(t);
+		const BYTE row = get<3>(t);
+		const BYTE storedIn = get<4>(t);
+		Item.InvalidateRawSnapshotIfMoved(loc, pos, col, row, storedIn);
+		Item.iLocation = loc;
+		Item.iPosition = pos;
+		Item.iColumn = col;
+		Item.iRow = row;
+		Item.iStoredIn = storedIn;
 	}
 	//update gems
 	Item.aGemItems.clear();

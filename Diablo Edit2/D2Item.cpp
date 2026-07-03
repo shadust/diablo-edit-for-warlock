@@ -638,7 +638,8 @@ const CItemMetaData* CItemInfo::ReadData(CInBitsStream& bs, DWORD version, BOOL 
 				if (bs.Good())
 					bs >> bits(i, 32);
 		//Type Specific info
-		const BOOL bRuneWordProps = bRuneWord && pExtItemInfo->iQuality == 4;
+		// White/base runewords (quality 2/3) store properties in stRuneWordPropertyList when bRuneWord is set.
+		const BOOL bRuneWordProps = bRuneWord;
 		const BOOL bV105Ya7Sockets = IsVersion105AndAbove(version) && !bSocketed && bRotWV105TbkArmor && pItemData->HasDef;
 		if (bV105Ya7Sockets) {
 			WORD pad11 = 0;
@@ -709,7 +710,8 @@ void CItemInfo::WriteData(COutBitsStream& bs, const CItemMetaData& itemData, DWO
 					bs << bits(i, 32);
 	}
 	if (!bSimple) {	//Type Specific info
-		const BOOL bRuneWordProps = bRuneWord && pExtItemInfo->iQuality == 4;
+		// White/base runewords (quality 2/3) store properties in stRuneWordPropertyList when bRuneWord is set.
+		const BOOL bRuneWordProps = bRuneWord;
 		const BOOL bV105Ya7Sockets = IsVersion105AndAbove(version) && !bSocketed && bRotWV105TbkArmor && itemData.HasDef;
 		if (bV105Ya7Sockets) {
 			const WORD pad11 = pTpSpInfo->iV105ArmorPad11.exist() ? (WORD)pTpSpInfo->iV105ArmorPad11 : 0;
@@ -985,7 +987,7 @@ void CD2Item::WriteData(COutBitsStream& bs, DWORD version) const {
 	if (!vUnknownItem.empty()) {	//未识别物品数据
 		bs << vUnknownItem;
 	}
-	else if (bUseRawSnapshot && !vRawSnapshot.empty()) {
+	else if (bUseRawSnapshot && !vRawSnapshot.empty() && !LayoutChangedFromSnapshot()) {
 		bs << vRawSnapshot;
 	}
 	else {
@@ -1036,6 +1038,7 @@ void CD2Item::WriteData(COutBitsStream& bs, DWORD version) const {
 		}
 	}
 	bs.AlignByte();
+	// Raw snapshot already includes nested socket gems; writing them again corrupts the stream.
 	if (!bUseRawSnapshot || vRawSnapshot.empty() || LayoutChangedFromSnapshot())
 		for (auto item : aGemItems)
 			if (bs.Good())

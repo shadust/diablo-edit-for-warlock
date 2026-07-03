@@ -70,6 +70,27 @@ CString SaveHistory::FormatFileTime(const FILETIME& ft) {
 	return time.Format(_T("%Y-%m-%d %H:%M:%S"));
 }
 
+CString SaveHistory::ResolveBaseSavePath(const CString& savePath) {
+	if (savePath.IsEmpty())
+		return savePath;
+	const int slash = savePath.ReverseFind(_T('\\'));
+	const CString fileName = slash >= 0 ? savePath.Mid(slash + 1) : savePath;
+	const int dot = fileName.ReverseFind(_T('.'));
+	if (dot <= 0)
+		return savePath;
+	const CString suffix = fileName.Mid(dot + 1);
+	if (!IsDigitSuffix(suffix))
+		return savePath;
+	const CString beforeSuffix = fileName.Left(dot);
+	const int prevDot = beforeSuffix.ReverseFind(_T('.'));
+	if (prevDot < 0)
+		return savePath;
+	if (beforeSuffix.Mid(prevDot + 1).CompareNoCase(_T("d2s")) != 0)
+		return savePath;
+	const CString baseName = beforeSuffix;
+	return slash >= 0 ? savePath.Left(slash + 1) + baseName : baseName;
+}
+
 BOOL SaveHistory::BackupBeforeSave(const CString& savePath) {
 	if (savePath.IsEmpty())
 		return TRUE;
