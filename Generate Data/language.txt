@@ -945,9 +945,9 @@
 	Flawless Skull	无瑕疵的头骨宝石	無瑕疵的骷髏
 	Perfect Skull	完美的头骨宝石	完美的骷髏
 	Herb	药草	藥草
-	Small Charm	毁灭	小護身符
-	Large Charm	地狱火炬	大型護身符
-	Grand Charm	基德的好运	超大型護身符
+	Small Charm	小护身符	小護身符
+	Large Charm	大型护身符	大型護身符
+	Grand Charm	超大型护身符	超大型護身符
 	Small Red Potion	一股邪恶力量	一股邪惡力量
 	Large Red Potion	一股邪恶力量	一股邪惡力量
 	Small Blue Potion	一股邪恶力量	一股邪惡力量
@@ -1311,7 +1311,7 @@
 	Ataghan	叶根刀	
 	Elegant Blade	精致剑	
 	Hydra Edge	九头蛇刃	
-	Phase Blade	相位之刃	
+	Phase Blade	幻化之刃	
 	Conquest Sword	征服剑	
 	Cryptic Sword	秘文剑	
 	Mythical Sword	神话剑	
@@ -1498,8 +1498,8 @@
 	Possessed Compendium	附身纲要	附身綱要
 	Possessed Grimoire	附身魔咒书	附身魔咒書
 	Forgotten Volume	遗忘卷册	遺忘卷冊
-	Occult Tome	玄奥魔典	玄奧魔典
-	Occult Codex	玄奥典籍	玄奧典籍
+	Occult Tome	神秘秘典	玄奧魔典
+	Occult Codex	神秘典籍	玄奧典籍
 	Blasphemous Compendium	亵渎纲要	褻瀆綱要
 	Blasphemous Grimoire	亵渎魔咒书	褻瀆魔咒書
 	Old Book	古书	古書
@@ -1513,8 +1513,8 @@
 	Possessed Compendium	附身纲要	附身綱要
 	Possessed Grimoire	附身魔咒书	附身魔咒書
 	Forgotten Volume	遗忘卷册	遺忘卷冊
-	Occult Tome	玄奥魔典	玄奧魔典
-	Occult Codex	玄奥典籍	玄奧典籍
+	Occult Tome	神秘秘典	玄奧魔典
+	Occult Codex	神秘典籍	玄奧典籍
 	Blasphemous Compendium	亵渎纲要	褻瀆綱要
 	Blasphemous Grimoire	亵渎魔咒书	褻瀆魔咒書
 	Hooked Claw	钩爪	鉤爪
